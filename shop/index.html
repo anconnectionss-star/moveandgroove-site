@@ -1,0 +1,292 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catalis — OT Shop</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="description" content="OT tools Alexis actually uses and recommends — sensory, fine motor, handwriting, feeding, and self-regulation gear, straight from Amazon.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#2b1e1a;--paper:#f6f0ec;--paper2:#fbf8f6;--card:#ffffff;--olive:#4a2e27;--amber:#7d4a50;--amber2:#7f5557;
+    --tx:#2a1d19;--soft:#4a3833;--muted:#76625d;--line:#ddd0c9;--serif:"Playfair Display",Georgia,serif;--sans:"Inter",system-ui,sans-serif;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:var(--sans);background:var(--paper);color:var(--tx);line-height:1.6;-webkit-font-smoothing:antialiased;}
+  a{color:inherit;text-decoration:none;}
+  .wrap{width:min(1080px,92vw);margin:0 auto;}
+  nav{position:sticky;top:0;z-index:20;background:rgba(246,240,236,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:60px;}
+  .logo{font-family:"Caveat",var(--serif);font-size:24px;font-weight:600;}
+  .nav a.back{font-size:14px;font-weight:600;color:var(--muted);}
+  .nav a.back:hover{color:var(--olive);}
+  header.hero{padding:56px 0 30px;text-align:center;}
+  .eyebrow{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--amber);font-weight:600;}
+  h1{font-family:var(--serif);font-size:clamp(34px,6vw,54px);color:var(--ink);font-weight:500;margin:12px 0 0;}
+  .hero p{color:var(--soft);font-size:17px;max-width:44ch;margin:16px auto 0;}
+  .disc{background:var(--paper2);border:1px solid var(--line);border-radius:10px;padding:11px 16px;font-size:12.5px;color:var(--muted);max-width:640px;margin:22px auto 0;}
+  section{padding:26px 0;}
+  section.featured{background:var(--paper2);border:1px solid var(--line);border-radius:6px;padding:20px 22px 24px;margin-top:8px;}
+  section.featured{box-shadow:0 14px 30px -20px rgba(0,0,0,.4);}
+  .cathead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border-radius:6px;padding:12px 18px;margin-bottom:14px;box-shadow:0 10px 22px -16px rgba(0,0,0,.55);}
+  .cathead h2{font-family:var(--serif);font-size:26px;color:#fff;font-weight:700;}
+  .cathead .c{font-size:13px;color:rgba(255,255,255,.9);font-weight:500;}
+  .story{font-size:15px;color:var(--soft);max-width:72ch;margin:0 0 18px;font-style:italic;line-height:1.55;}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+  @media(max-width:820px){.grid{grid-template-columns:1fr 1fr;}}
+  @media(max-width:520px){.grid{grid-template-columns:1fr;}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:18px 18px 16px;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s;}
+  .card:hover{transform:translateY(-3px);box-shadow:0 16px 34px -22px rgba(50,60,45,.4);}
+  .card .ic{font-size:30px;margin-bottom:8px;}
+  .card h3{font-size:16px;color:var(--ink);margin-bottom:5px;line-height:1.25;}
+  .card p{font-size:13.5px;color:var(--soft);flex:1;margin-bottom:12px;}
+  .card a.buy{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--olive);color:#fff;font-weight:600;font-size:13.5px;padding:9px 12px;border-radius:8px;transition:.15s;}
+  .card a.buy:hover{filter:brightness(1.1);}
+  footer{padding:38px 0;text-align:center;color:var(--muted);font-size:13px;border-top:1px solid var(--line);margin-top:20px;}
+  footer .legal{font-size:11.5px;margin-top:6px;}
+  .topics{position:sticky;top:60px;z-index:15;background:rgba(246,240,236,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:12px 0;}
+  .topics .q{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:600;text-align:center;margin-bottom:9px;}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;}
+  .chip{font:600 13.5px var(--sans);border:1.5px solid var(--line);background:var(--card);color:var(--soft);border-radius:3px;padding:8px 15px;cursor:pointer;transition:.15s;}
+  .chip:hover{border-color:var(--olive);color:var(--olive);}
+  .chip.on{background:var(--ink);border-color:var(--ink);color:#fff;}
+  @media(max-width:620px){.chips{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding:0 4vw 4px;margin:0 -4vw;scrollbar-width:none;}.chip{flex:0 0 auto;}}
+  main section[hidden]{display:none;}
+  .top3{list-style:none;margin:2px 0 0;padding:0;border-top:1px solid var(--line);}
+  .top3 li{border-bottom:1px solid var(--line);}
+  .top3 a{display:flex;align-items:center;gap:8px;padding:8px 2px;font-size:13px;color:var(--ink);font-weight:500;}
+  .top3 a:hover{color:var(--amber);}
+  .top3 .n{flex:0 0 20px;height:20px;border-radius:50%;color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;}
+  .top3 .t{flex:1;line-height:1.3;}
+  .top3 .go{font-size:12px;color:var(--muted);white-space:nowrap;}
+  .card .tl{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:4px;}
+</style>
+
+<nav><div class="wrap nav">
+  <a href="/" class="logo" aria-label="Home"></a>
+  <a href="/" class="back">← Back to site</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div class="eyebrow">Catalis Wellness · OT Shop</div>
+  <h1>The OT tools I actually reach for.</h1>
+  <p>Sensory, fine-motor, handwriting, feeding, and self-regulation gear I use with families — the real, tried-and-true stuff. Tap any one to grab it on Amazon.</p>
+</div></header>
+
+<div class="topics"><div class="wrap"><div class="q">Pick a topic</div><div class="chips" id="chips"></div></div></div>
+
+<main class="wrap" id="shop"></main>
+
+<footer><div class="wrap">
+  Catalis Wellness · a trade name of Move &amp; Groove LLC · Scottsdale, AZ
+  <div class="legal">Product links are Amazon affiliate links. Recommendations are my own clinical opinion, not medical advice.</div>
+</div></footer>
+
+<script>
+  const TAG = "shopsensory1-20"; // Amazon Associates tracking ID
+  const CATS = [
+    {name:"Fine Motor", icon:"✋", c:"#7d4a50", note:"grasp, pinch & hand strength",
+      story:"Fine motor is where I start with almost every kid. So much of what looks like 'not trying' at the table is really a little hand that isn't ready yet. Build the hand first and the rest follows.", items:[
+      ["🩹","CanDo TheraPutty — 6-strength set","The industry-standard resistive putty; grade pinch and hand strength through play.","B006LN4TOI"],
+      ["✏️","The Pencil Grip — Crossover Grip","Little wings stop fingers crossing and guide a proper tripod grasp.","B004Y4HA4W"],
+      ["🦞","Learning Resources Handy Scoopers","Thumb-and-two-finger scoopers that build the exact muscles for writing.","B00AQURG0Q"],
+      ["🔗","Melissa & Doug Lacing Beads","Bilateral coordination, sequencing and focus.","B00272N8L2"],
+      ["🦀","Learning Resources Jumbo Tweezers","Classic pincer-grasp builder for sensory bins and transfers.","B00361NV88"],
+      ["✂️","Fiskars Preschool Training Scissors","Spring-back safety scissors that teach open-and-shut.","fiskars preschool training scissors"],
+      ["🧵","Melissa & Doug Deluxe Wooden Lacing","More beads, more shapes, more focus.","B000GIJ4Y4"],
+      ["📌","Learning Resources Pegboard & Pegs","Precision placement for pinch and visual-motor skills.","learning resources pegboard pegs fine motor"],
+      ["🎉","Pop Tubes Sensory Set","Pull, twist and connect for hands and fidget input.","pop tubes fine motor sensory set"],
+      ["〰️","Wikki Stix","Bendable wax sticks for tracing, building and quiet hands.","wikki stix fine motor set"],
+      ["🌀", "Fat Brain Squigz", "Suction pieces kids push and pull apart; sneaky pinch and hand strength.", "fat brain toys squigz"],
+      ["⚙️", "Learning Resources Gears! Gears! Gears!", "Snapping and turning gears builds bilateral coordination and finger control.", "learning resources gears gears gears"],
+      ["🔷", "Melissa & Doug Pattern Blocks", "Visual-motor and precise placement, matching shapes to the boards.", "melissa doug pattern blocks and boards"],
+      ["🧱", "Jenga Classic", "An OT favorite: controlled pinch, steady hands and a whole lot of fun.", "jenga classic game"],
+      ["🎨", "Paint-by-Sticker Book", "Peeling and placing tiny stickers is great pincer-grasp practice.", "paint by sticker book kids"],
+    ]},
+    {name:"Sensory", icon:"🌊", c:"#5a3a31", note:"calm, organize & focus",
+      story:"The sensory kids aren't giving you a hard time, they're having a hard time. These are the tools I reach for to turn the volume down so a busy little body can actually cope and connect.", items:[
+      ["🦺","Fun and Function Weighted Vest","The original compression vest — a calming 'hug' for seated work.","B003NGPM6A"],
+      ["🫃","Harkla Weighted Lap Pad","Deep-pressure input to settle and focus at the table.","B0CL1734XP"],
+      ["🎧","Snug Kids Ear Defenders","Turn down an overwhelming room without tuning out.","B00CBDJ85C"],
+      ["📿","ARK Brick Stick Chew Necklace","Safe, discreet oral input for chewers.","B00WQB4I0E"],
+      ["🔴","Textured Sensory Balls Set","Tactile input and grip play in one basket.","sensory tactile balls set kids"],
+      ["🧩","Sensory Fidget Toy Set","A go-to grab-bag for busy hands and focus.","sensory fidget toy set classroom"],
+      ["🖌️","Therapy Sensory Brush","For a guided brushing protocol from your OT.","therapy sensory brush wilbarger"],
+      ["⏳","Liquid Motion Bubbler","Mesmerizing visual input for a quick reset.","liquid motion bubbler sensory timer"],
+      ["🪱","Stretchy String Fidgets","Quiet, pocket-sized resistance for antsy hands.","stretchy string fidget sensory set"],
+      ["⚪","Tactile Discs / Stepping Path","Textured discs for feet and hands to explore.","tactile sensory discs textured set"],
+      ["🏖️", "Kinetic Sand", "Calming tactile play that doesn't stick to hands; good for touch-sensitive kids.", "kinetic sand"],
+      ["🔋", "ARK Z-Vibe", "Vibrating oral-motor tool for kids who seek mouth input.", "ark z-vibe oral motor"],
+      ["🎶", "Rain Stick", "Slow, soothing sound for auditory calm and turn-taking.", "rain stick musical instrument kids"],
+      ["✨", "Fiber Optic Sensory Light", "Soft color-changing visual input for calm-down spaces.", "fiber optic sensory lamp"],
+      ["🥄", "Sensory Bin Tool Set", "Scoops, funnels and tongs that turn any bin into tactile and fine-motor play.", "sensory bin tools kids scoops funnels"],
+    ]},
+    {name:"Self-Regulation", icon:"🧘", c:"#a9877a", note:"emotions & calming",
+      story:"You can't teach a dysregulated kid, and honestly you can't parent one in that moment either. First we help them feel calm and safe, then the words and the lessons finally stick.", items:[
+      ["⏳","Time Timer MOD","Watch time disappear so transitions aren't a fight.","B0D932DNPM"],
+      ["🌐","Hoberman Sphere — breathing ball","Expand to inhale, collapse to exhale; breathing made visible.","B00000JN49"],
+      ["💺","Bouncyband Wiggle Seat","Movement input that helps kids stay seated and on task.","B07RLJVXBW"],
+      ["🟢","The Zones of Regulation","The go-to framework to name and manage feelings.","1962301036"],
+      ["🃏","Zones — Tools to Try Cards","Kid-friendly cards for what to do in each zone.","1936943565"],
+      ["🧰","Calm-Down Corner Kit","A ready-made cozy reset space for home or class.","calm down corner kit classroom"],
+      ["😊","Feelings & Emotions Chart","A visual for naming big feelings out loud.","feelings chart kids emotions poster"],
+      ["🌬️","Mindfulness Cards for Kids","Simple breathing and grounding they can lead.","mindfulness cards kids breathing"],
+      ["⏰","Secura Visual Timer","A silent, kid-proof countdown for routines.","B07HR13WFZ"],
+      ["✨","Glitter Calm-Down Bottle","Shake, watch, breathe until the glitter settles.","glitter calm down sensory bottle"],
+      ["🗓️", "Visual Schedule Chart", "Shows the day in pictures so transitions feel predictable.", "visual schedule for kids magnetic"],
+      ["➡️", "First-Then Board", "Simple \"first this, then that\" to get through the hard part.", "first then visual board"],
+      ["🪑", "Wobble Stool", "Lets wiggly kids move while they focus at the table.", "wobble stool kids flexible seating"],
+      ["🦶", "Under-Desk Foot Roller", "Quiet movement for feet so hands and eyes can focus.", "foot fidget roller under desk kids"],
+      ["🖐️", "Calm Strips Textured Stickers", "Discreet textured strips for desks, phones and notebooks.", "calm strips sensory adhesive textured"],
+    ]},
+    {name:"Handwriting", icon:"✍️", c:"#6e5a55", note:"legibility & letter formation",
+      story:"Messy handwriting is almost never about trying harder. Fix the setup, the grip, and the core underneath it, and suddenly the letters show up. Worksheets alone rarely do it.", items:[
+      ["📗","Learning Without Tears workbook","The gold-standard handwriting program (Letters & Numbers for Me).","1939814448"],
+      ["📐","Visual Edge Slant Board","A 22° angle that fixes wrist position and posture.","B01BZI4BYG"],
+      ["📄","Channie's Quick & Neat Writing Pad","Color-coded guide-blocks that keep letters sized and spaced.","B0177C9216"],
+      ["✏️","Ticonderoga My First Tri-Write","Chunky triangular pencils that train a proper tripod grasp.","B000PTQCN0"],
+      ["🗓️","Channie's One Page A Day","Bite-sized daily practice that isn't overwhelming.","B06Y278KD2"],
+      ["🌱","LWT Kick Start Kindergarten","The gentle pre-K on-ramp to real handwriting.","193981443X"],
+      ["📓","Primary Story Journal","Draw-and-write pages for early writers.","primary story journal handwriting kindergarten"],
+      ["🔤","Letter & Number Tracing Workbook","Repetition with built-in guides for formation.","trace letters numbers workbook preschool"],
+      ["🖊️","The Pencil Grip Assortment","Try several grips to find the right fit.","B07HGVYZPM"],
+      ["🧽","Dry-Erase Letter Board","Reusable formation practice, no paper waste.","dry erase letter formation board kids"],
+      ["📄", "Raised Line Paper", "Kids feel the lines, so letter sizing and placement click faster.", "raised line paper handwriting"],
+      ["⛳", "Short Golf Pencils", "The short length naturally encourages a better tripod grasp.", "short golf pencils for kids"],
+      ["🖍️", "Crayola Palm-Grasp Crayons", "Easy-hold crayons for little hands just starting to color.", "crayola my first palm grasp crayons"],
+      ["🖼️", "Standing Art Easel", "Vertical surfaces build shoulder stability and wrist position for writing.", "melissa doug deluxe standing easel"],
+      ["🪵", "Learning Without Tears Wood Pieces", "Hands-on letter building before pencil and paper.", "learning without tears wood pieces set"],
+    ]},
+    {name:"Feeding", icon:"🍽️", c:"#8a5a5c", note:"picky eating & oral-motor",
+      story:"Mealtimes were the hardest part of the day for so many of my families. The secret is almost never 'just eat it.' It's posture, the right cup, the right plate, and taking the pressure off.", items:[
+      ["🪑","Stokke Tripp Trapp High Chair","The OT gold standard — feet supported, upright, ready to eat.","B07KQQHX6H"],
+      ["🐻","ARK Honey Bear Straw Cup Kit","Teaches straw drinking and oral control.","B00H3V1RUG"],
+      ["🦷","ARK Textured Grabber","Builds jaw strength and safe, graded chewing.","B00NEZRS12"],
+      ["🍱","Elk & Friends Divided Plate","Keeps foods separate to ease food-touching overwhelm.","B0DJQP3227"],
+      ["🍽️","ezpz Happy Mat","One-piece suction mat that won't get flipped.","ezpz happy mat suction plate"],
+      ["🥄","Grabease First Utensils","Chunky, choke-guarded fork and spoon for new self-feeders.","grabease first self feeding utensils"],
+      ["🥣","NumNum Pre-Spoon GOOtensils","Dip-and-scoop spoons for the very first bites.","num num gootensils pre spoon set"],
+      ["🥛","ezpz Tiny Cup","Tiny open cup that teaches real sipping.","ezpz tiny cup open cup training"],
+      ["🍵","Munchkin 360 Trainer Cup","Spill-proof sip from any edge, no straw needed.","munchkin miracle 360 trainer cup"],
+      ["👶","Silicone Catch Bib","Wipe-clean bib with a pocket for the drops.","silicone baby bib with catch pocket"],
+      ["🥤", "Cut-Out Cup (Nosey Cup)", "Lets kids drink without tipping their head back; great for open-cup practice.", "cut out cup nosey cup"],
+      ["🥄", "ARK Maroon Spoon", "Small, shallow bowl that's perfect for learning lip closure.", "ark maroon spoon"],
+      ["🍓", "Mesh Fruit Feeder", "Safe early exposure to new tastes and textures.", "mesh fruit feeder baby"],
+      ["🥢", "Training Chopsticks", "Fun fine-motor practice at the table.", "training chopsticks kids"],
+      ["🔪", "Kid-Safe Knife Set", "Safe cutting practice for growing independence at mealtime.", "kids safe nylon knife set"],
+    ]},
+    {name:"Gross Motor & Core", icon:"🤸", c:"#7a6658", note:"balance, strength & regulation",
+      story:"Strong bodies make steady hands. Half of sitting still and writing neatly actually starts way down in the core and in getting enough movement, not at the desk.", items:[
+      ["⚽","Gaiam Kids Balance Ball","Core strength and heavy-work play.","B01MA5B7XN"],
+      ["🪨","Balance Stepping Stones — set of 14","Balance, coordination and motor planning.","B0B5TK3N7X"],
+      ["🧺","Sensory Crash Pad","Big proprioceptive input to regulate.","B0FBP1ZP8F"],
+      ["🌀","Playskool Sit 'n Spin","Vestibular input through play.","B0050Q3PXS"],
+      ["🛹","Wooden Wobble Balance Board","Open-ended balance, rocking and core work.","kids wooden wobble balance board"],
+      ["🥜","Therapy Peanut Ball","Bouncing and rolling for core and regulation.","physio roll peanut ball therapy"],
+      ["➖","Foam Balance Beam Set","Build a path for balance and motor planning.","foam balance beam kids set"],
+      ["🦸","Hopper Ball with Handle","Bounce out energy and build core control.","hopper ball kids with handle"],
+      ["🛼","Scooter Board with Handles","Prone push for shoulders, core and heavy work.","scooter board with handles kids"],
+      ["🎪","Pop-Up Crawl Tunnel","Crawling for shoulder girdle strength and fun.","kids crawl play tunnel pop up"],
+      ["🔺", "Pikler Triangle", "Climbing builds strength, balance and body awareness at home.", "pikler triangle climbing"],
+      ["🪣", "Bucket Stilts", "Balance and coordination with every step.", "kids bucket stilts"],
+      ["🧘", "Yoga Cards for Kids", "Core strength and body awareness with simple poses.", "yoga cards for kids"],
+      ["🎯", "Bean Bag Toss", "Hand-eye coordination, aim and taking turns.", "bean bag toss game kids"],
+      ["🔢", "Hopscotch Play Mat", "Jumping, balance and motor planning indoors.", "hopscotch play mat kids"],
+    ]},
+    {name:"Nervous System Reset", icon:"🫂", c:"#b08d8a", note:"calm the body, reset the system",
+      story:"This is my reset-button section. When a nervous system is overloaded, talking doesn't work. Deep pressure and slow, rhythmic movement bring the body back to baseline first.", items:[
+      ["🧦","Sensory Body Sock","Full-body deep pressure that helps an overwhelmed system settle.","B07J629931"],
+      ["🪢","Indoor Compression Sensory Swing","Slow vestibular input plus a hug-like squeeze to wind down.","B07Z79ZCZX"],
+      ["🦘","Mini Trampoline with Handle","Heavy-work bouncing to discharge energy before hard tasks.","B0F99D2PLP"],
+      ["🛌","Weighted Blanket for Kids","Deep-pressure calm for sleep. Aim for ~10% of body weight; not under age 3.","B07MQT2C4F"],
+      ["🧸","Harkla Weighted Stuffed Animal","A huggable dose of deep pressure to carry around.","harkla weighted stuffed animal"],
+      ["🛏️","Sensory Compression Sheet","A stretchy bed sheet that gives a nightly squeeze.","sensory compression bed sheet twin"],
+      ["💤","Vibrating Calming Pillow","Gentle vibration for organizing, soothing input.","vibrating sensory pillow calming"],
+      ["🧣","Weighted Shoulder Wrap","Targeted deep pressure across the shoulders.","weighted shoulder wrap sensory"],
+      ["⛺","Pop-Up Calm-Down Tent","A quiet little retreat when it all gets too big.","pop up sensory tent kids calm down"],
+      ["🛶","Cozy Therapy Pod Seat","A snug canoe seat for regrouping and reading.","sensory cozy canoe pod seat"],
+      ["🛋️", "Kids Bean Bag Chair", "A cozy squish spot to come back down.", "kids bean bag chair"],
+      ["🌙", "Hatch Rest Sound Machine", "Steady sound and a soft light for wind-down and sleep.", "hatch rest sound machine"],
+      ["😌", "Weighted Eye Pillow", "Gentle pressure that helps the body slow down.", "weighted eye pillow"],
+      ["🏐", "Soft Medicine Ball", "Heavy work that organizes the body: lift, carry, toss.", "soft medicine ball kids"],
+      ["🪢", "Indoor Hammock Chair", "Gentle rocking and a hug-like hold to reset.", "hammock chair kids indoor"],
+    ]},
+    {name:"Geriatrics & Adaptive Equipment", icon:"🧓", c:"#4a3a36", note:"independence & daily living",
+      story:"My years with older adults taught me that independence is everything. The right adaptive tool is often the whole difference between doing it yourself and having to ask for help, and that dignity matters.", items:[
+      ["🦯","Reacher Grabber Tool","Pick things up without bending or straining.","reacher grabber tool elderly heavy duty"],
+      ["🧦","Sock Aid","Put socks on without reaching your feet.","sock aid dressing tool elderly"],
+      ["👞","Long-Handled Shoehorn","Slip shoes on standing, no bending required.","long handle shoehorn elderly"],
+      ["👕","Dressing Stick","Reach, pull and dress with one simple tool.","dressing stick aid elderly"],
+      ["🔘","Button Hook & Zipper Aid","Fasten buttons and zippers with limited dexterity.","button hook zipper pull aid arthritis"],
+      ["🍴","Built-Up Adaptive Utensils","Easy-grip, weighted utensils for a shaky or weak hand.","adaptive built up weighted utensils elderly"],
+      ["👟","Elastic No-Tie Shoelaces","Turn any shoe into a slip-on, no tying.","elastic no tie shoelaces elderly"],
+      ["🫙","Adaptive Jar & Bottle Opener","Open lids without the grip strength.","adaptive jar opener arthritis grip"],
+      ["🚽","Raised Toilet Seat with Handles","Safer, easier sit-to-stand in the bathroom.","raised toilet seat with handles elderly"],
+      ["🛁","Suction Grab Bar","Extra stability where balance matters most.","suction grab bar bathroom safety"],
+      ["🦿","Hip Kit (post-surgery ADL set)","Reacher, sock aid, shoehorn and dressing stick, bundled for hip precautions.","hip replacement kit reacher sock aid dressing stick"],
+      ["🧤","Built-Up Foam Grips","Slide-on foam tubing that fattens any handle for an easier hold.","foam tubing built up grips utensil adaptive"],
+      ["🛏️","Bed Assist Rail","A sturdy rail for safer, steadier getting in and out of bed.","bed assist rail adult safety"],
+      ["🔪", "Rocker Knife", "Cut food one-handed with a rocking motion.", "rocker knife adaptive"],
+      ["🔑", "Key Turner", "Bigger grip makes turning keys easier on arthritic hands.", "key turner aid arthritis"],
+      ["🚿", "Shower Chair with Back", "Safer, less tiring bathing.", "shower chair with back"],
+      ["🧽", "Long-Handled Bath Sponge", "Reach feet and back without bending or twisting.", "long handled bath sponge"],
+      ["💊", "Automatic Pill Dispenser", "Alarmed and locked doses so meds are taken on time.", "automatic pill dispenser"],
+    ]},
+    {name:"Books & Parent Resources", icon:"📚", c:"#9c7f6e", note:"understand & support at home",
+      story:"These are the books I hand parents on repeat. When you understand the why underneath the behavior, everything else you try starts working a whole lot better.", items:[
+      ["📖","The Out-of-Sync Child","The classic guide to sensory processing, written for parents.","out of sync child kranowitz"],
+      ["🧠","The Whole-Brain Child","Brain-based strategies for meltdowns and big feelings.","whole brain child siegel bryson"],
+      ["🌿","Raising a Sensory Smart Child","Everyday help for sensory kids at home and school.","raising a sensory smart child biel"],
+      ["🗣️","How to Talk So Little Kids Will Listen","Scripts that actually defuse the hard moments.","how to talk so little kids will listen faber"],
+      ["⭐","Sensational Kids","Dr. Lucy Miller's deep dive on sensory processing.","sensational kids lucy jane miller"],
+      ["💛","No-Drama Discipline","Discipline that connects instead of escalates.","no drama discipline siegel bryson"],
+      ["🌈","Beyond Behaviors","Mona Delahooke on what behavior is really telling you.","beyond behaviors mona delahooke"],
+      ["🧩","Brain-Body Parenting","Regulation-first parenting, grounded in the nervous system.","brain body parenting delahooke"],
+      ["🌋","The Explosive Child","Ross Greene's roadmap for the big, hard moments.","explosive child ross greene"],
+      ["📘","Zones of Regulation Storybook Set","Story-based intro to the Zones for little ones.","1936943603"],
+      ["📗", "Uniquely Human", "A compassionate look at autism by Barry Prizant.", "uniquely human prizant"],
+      ["📘", "Too Loud, Too Bright, Too Fast, Too Tight", "Sensory defensiveness explained, for adults and parents.", "too loud too bright too fast too tight heller"],
+      ["📙", "The Child with Special Needs", "Greenspan's floortime guide to development.", "the child with special needs greenspan"],
+      ["📕", "Ruby Finds a Worry", "A kids' book that makes talking about worries easy.", "ruby finds a worry percival"],
+      ["📒", "The Way I Feel", "Simple feelings vocabulary for little ones.", "the way i feel janan cain"],
+    ]},
+  ];
+  function url(x){ return /^[A-Za-z0-9]{10}$/.test(x)
+    ? "https://www.amazon.com/dp/"+x+"?tag="+TAG
+    : "https://www.amazon.com/s?k="+encodeURIComponent(x)+"&tag="+TAG; }
+  const TOP = [
+    ["🪑","Stokke Tripp Trapp High Chair","My desert-island feeding pick.","B07KQQHX6H"],
+    ["🦺","Fun and Function Weighted Vest","The calming tool I reach for most.","B003NGPM6A"],
+    ["⏳","Time Timer MOD","Ends transition battles on day one.","B0D932DNPM"],
+    ["🩹","CanDo TheraPutty set","Hand strength disguised as play.","B006LN4TOI"],
+    ["🐻","ARK Honey Bear Straw Cup","The straw-drinking game changer.","B00H3V1RUG"],
+  ];
+  const TOP3 = {"B006LN4TOI": [["CanDo TheraPutty 6-pack", "B006LN4TOI"], ["Sammons Preston TheraPutty", "sammons preston theraputty"], ["Vive Therapy Putty", "vive therapy putty"]], "B004Y4HA4W": [["The Pencil Grip Crossover", "B004Y4HA4W"], ["The Writing CLAW", "the writing claw pencil grip"], ["Stetro Pencil Grips", "stetro pencil grip"]], "B00AQURG0Q": [["Learning Resources Handy Scoopers", "B00AQURG0Q"], ["Learning Resources Helping Hands Set", "learning resources helping hands fine motor tool set"], ["hand2mind Sorting Tongs", "hand2mind tweezers fine motor"]], "B00272N8L2": [["Melissa & Doug Lacing Beads", "B00272N8L2"], ["Learning Resources Jumbo Lacing Beads", "learning resources jumbo lacing beads"], ["Fat Brain Toys Lacing Beads", "fat brain toys lacing beads"]], "B00361NV88": [["Learning Resources Jumbo Tweezers", "B00361NV88"], ["Learning Resources Gator Grabber Tweezers", "learning resources gator grabber tweezers"], ["Montessori Tongs & Tweezers Set", "montessori tongs tweezers set"]], "fiskars preschool training scissors": [["Fiskars Preschool Training Scissors", "fiskars preschool training scissors"], ["Self-Opening Loop Scissors", "self opening loop scissors kids"], ["Melissa & Doug Scissor Skills Pad", "melissa doug scissor skills"]], "B000GIJ4Y4": [["Melissa & Doug Deluxe Wooden Lacing", "B000GIJ4Y4"], ["Melissa & Doug Lace & Trace", "melissa doug lace and trace shapes"], ["Toddler Lacing Cards", "lacing cards for toddlers"]], "learning resources pegboard pegs fine motor": [["Learning Resources Pegboard Set", "learning resources pegboard set"], ["Lauri Tall-Stacker Pegs", "lauri tall stacker pegs"], ["Lite-Brite Classic", "lite brite classic"]], "pop tubes fine motor sensory set": [["Pop Tubes Sensory Set", "pop tubes fine motor sensory set"], ["Schylling Pop Tube", "schylling pop tube"], ["Toysmith Groovy Tube", "toysmith groovy tube"]], "wikki stix fine motor set": [["Wikki Stix Classic Pack", "wikki stix classic"], ["Wikki Stix Alphabet Cards", "wikki stix alphabet cards"], ["Bendaroos", "bendaroos"]], "fat brain toys squigz": [["Fat Brain Squigz Starter Set", "fat brain toys squigz starter set"], ["Fat Brain Squigz 2.0", "fat brain squigz 2.0"], ["Fat Brain Little Squigz", "fat brain little squigz"]], "learning resources gears gears gears": [["Gears! Gears! Gears! Beginner Set", "learning resources gears gears gears beginner"], ["Gears! Gears! Gears! Deluxe Set", "learning resources gears deluxe building set"], ["Quercetti Georello Gears", "quercetti georello gears"]], "melissa doug pattern blocks and boards": [["Melissa & Doug Pattern Blocks", "melissa doug pattern blocks and boards"], ["Learning Resources Pattern Blocks", "learning resources pattern blocks"], ["hand2mind Wood Pattern Blocks", "hand2mind wood pattern blocks"]], "jenga classic game": [["Jenga Classic", "jenga classic game"], ["Melissa & Doug Suspend", "melissa doug suspend game"], ["Operation Classic", "hasbro operation game classic"]], "paint by sticker book kids": [["Paint by Sticker Kids: Zoo Animals", "paint by sticker kids zoo animals"], ["Paint by Sticker Kids: Under the Sea", "paint by sticker kids under the sea"], ["Melissa & Doug Reusable Sticker Pad", "melissa doug reusable sticker pad"]], "B003NGPM6A": [["Fun and Function Weighted Vest", "B003NGPM6A"], ["Harkla Weighted Compression Vest", "harkla weighted compression vest kids"], ["Special Supplies Weighted Vest", "special supplies weighted vest kids"]], "B0CL1734XP": [["Harkla Weighted Lap Pad", "B0CL1734XP"], ["Fun and Function Weighted Lap Pad", "fun and function weighted lap pad"], ["SensaCalm Weighted Lap Pad", "sensacalm weighted lap pad"]], "B00CBDJ85C": [["Snug Kids Ear Defenders", "B00CBDJ85C"], ["Alpine Muffy Kids", "alpine muffy kids ear muffs"], ["Loop Quiet Kids Earplugs", "loop quiet kids ear plugs"]], "B00WQB4I0E": [["ARK Brick Stick Necklace", "B00WQB4I0E"], ["Munchables Chew Necklace", "munchables chew necklace"], ["Chewigem Necklace", "chewigem necklace"]], "sensory tactile balls set kids": [["Edushape Sensory Balls", "edushape sensory ball mega pack"], ["Infantino Textured Ball Set", "infantino textured multi ball set"], ["Textured Sensory Balls Set", "sensory tactile balls set kids"]], "sensory fidget toy set classroom": [["Tangle Jr. Original", "tangle jr original fidget"], ["Simple Dimple Fidget", "simple dimple fidget"], ["Classroom Fidget Set", "sensory fidget toy set classroom"]], "therapy sensory brush wilbarger": [["Therapressure Brush", "therapressure brush"], ["Wilbarger Protocol Brush", "wilbarger protocol brush"], ["Sensory Therapy Brush", "sensory brush therapy kids"]], "liquid motion bubbler sensory timer": [["Liquid Motion Bubbler 3-Pack", "liquid motion bubbler 3 pack"], ["Playlearn Liquid Motion Timer", "playlearn liquid motion timer"], ["Sensory Ooze Tube", "sensory ooze tube hourglass"]], "stretchy string fidget sensory set": [["Monkey Noodle Fidget", "monkey noodle fidget"], ["Stretchy String 12-Pack", "stretchy string fidget 12 pack"], ["Tangle Stretch", "tangle stretch fidget"]], "tactile sensory discs textured set": [["Gonge Tactile Discs", "gonge tactile discs"], ["Edx Education Tactile Discs", "edx education tactile discs"], ["Sensory Path Floor Stickers", "sensory path floor stickers kids"]], "kinetic sand": [["Kinetic Sand Sandbox Set", "kinetic sand sandbox set"], ["Kinetic Sand Folding Sandbox", "kinetic sand folding sand box"], ["Play-Doh 10-Pack", "play doh modeling compound 10 pack"]], "ark z-vibe oral motor": [["ARK Z-Vibe Kit", "ark z-vibe kit"], ["ARK Z-Grabber", "ark z grabber"], ["Chewy Tubes", "chewy tubes oral motor"]], "rain stick musical instrument kids": [["Edushape Rain Stick", "edushape rain stick"], ["Hape Rain Stick", "hape rain stick"], ["Remo Rainstick", "remo rainstick"]], "fiber optic sensory lamp": [["Fiber Optic Sensory Lamp", "fiber optic sensory lamp"], ["Playlearn Fiber Optic Lamp", "playlearn fiber optic lamp"], ["Color-Changing Sensory Light Ball", "color changing sensory light ball"]], "sensory bin tools kids scoops funnels": [["Sensory Bin Scoops & Tongs Set", "sensory bin scoops tongs set"], ["Montessori Sensory Bin Tools", "montessori sensory bin tools"], ["Melissa & Doug Sand Play Set", "melissa doug sand play set"]], "B0D932DNPM": [["Time Timer MOD", "B0D932DNPM"], ["Time Timer Original 8\"", "time timer original 8 inch"], ["Learning Resources Time Tracker", "learning resources time tracker"]], "B00000JN49": [["Hoberman Sphere", "B00000JN49"], ["Hoberman Mini Sphere", "hoberman mini sphere"], ["Breathing Ball for Kids", "breathing ball kids mindfulness"]], "B07RLJVXBW": [["Bouncyband Wiggle Seat", "B07RLJVXBW"], ["Bouncyband Chair Band", "bouncyband chair band"], ["Wobble Cushion for Kids", "wobble cushion kids"]], "1962301036": [["The Zones of Regulation", "1962301036"], ["Zones of Regulation Poster", "zones of regulation poster"], ["Zones of Regulation Game", "zones of regulation game"]], "1936943565": [["Zones Tools to Try Cards", "1936943565"], ["Coping Skills Cards for Kids", "coping skills cards kids"], ["Calm Down Cards", "calm down cards kids"]], "calm down corner kit classroom": [["Calm-Down Corner Kit", "calm down corner kit"], ["Calm-Down Corner Posters", "calm down corner posters"], ["Peace Corner Kit", "peace corner kit kids"]], "feelings chart kids emotions poster": [["Feelings Chart Poster", "feelings chart poster kids"], ["Feelings Wheel for Kids", "feelings wheel kids"], ["Emotion Magnets", "emotion magnets kids"]], "mindfulness cards kids breathing": [["Mindful Kids Activity Cards", "mindful kids deck whitney stewart"], ["Yoga Pretzels Cards", "yoga pretzels cards"], ["Breathing Exercise Cards", "mindfulness breathing cards kids"]], "B07HR13WFZ": [["Secura Visual Timer", "B07HR13WFZ"], ["Time Timer Original", "time timer original"], ["Learning Resources Time Tracker", "learning resources time tracker"]], "glitter calm down sensory bottle": [["Calm-Down Sensory Bottle", "calm down sensory bottle"], ["Glitter Sensory Bottles 3-Pack", "glitter sensory bottles 3 pack"], ["DIY Calm-Down Jar Kit", "diy calm down jar kit"]], "visual schedule for kids magnetic": [["Magnetic Visual Schedule", "magnetic visual schedule kids"], ["Melissa & Doug Responsibility Chart", "melissa doug magnetic responsibility chart"], ["Pocket Chart Visual Schedule", "pocket chart visual schedule"]], "first then visual board": [["First-Then Board", "first then board"], ["First-Then Velcro Strip", "first then strip velcro"], ["First-Then Visual Cards", "first then visual schedule cards"]], "wobble stool kids flexible seating": [["Kore Wobble Chair", "kore wobble chair kids"], ["Hokki Stool", "hokki stool"], ["Learniture Active Learning Stool", "learniture active learning stool"]], "foot fidget roller under desk kids": [["Bouncyband Foot Fidget", "bouncyband foot fidget"], ["Foot Fidget Roller", "foot fidget roller under desk"], ["Bouncy Under-Desk Footrest", "bouncy under desk footrest kids"]], "calm strips sensory adhesive textured": [["Calm Strips Original", "calm strips original"], ["Calm Strips Variety Pack", "calm strips variety"], ["Textured Sensory Stickers", "textured sensory stickers"]], "1939814448": [["Learning Without Tears Workbook", "1939814448"], ["LWT My Printing Book", "learning without tears my printing book"], ["LWT Printing Power", "learning without tears printing power"]], "B01BZI4BYG": [["Visual Edge Slant Board", "B01BZI4BYG"], ["Writing Slant Board", "slant board writing kids"], ["3-Ring Binder Slant Board", "3 ring binder slant board"]], "B0177C9216": [["Channie's Quick & Neat Pad", "B0177C9216"], ["Channie's Easy Peasy Alphabet", "channies easy peasy alphabet"], ["Channie's Visual Handwriting Pad", "channies visual handwriting"]], "B000PTQCN0": [["Ticonderoga My First Tri-Write", "B000PTQCN0"], ["Ticonderoga My First Pencils", "ticonderoga my first pencils"], ["Staedtler Triangular Jumbo Pencils", "staedtler triangular jumbo pencils"]], "B06Y278KD2": [["Channie's One Page A Day", "B06Y278KD2"], ["Highlighted Writing Paper", "highlighted writing paper"], ["LWT Double Line Notebook", "learning without tears double line notebook"]], "193981443X": [["LWT Kick Start Kindergarten", "193981443X"], ["LWT My First School Book", "learning without tears my first school book"], ["LWT Get Set for School", "learning without tears get set for school"]], "primary story journal handwriting kindergarten": [["Mead Primary Journal", "mead primary journal"], ["Roaring Spring Primary Journal", "roaring spring primary journal"], ["Pacon Primary Composition Book", "pacon primary composition book"]], "trace letters numbers workbook preschool": [["Kumon My First Book of Tracing", "kumon my first book of tracing"], ["School Zone Tracing Workbook", "school zone tracing workbook"], ["Carson Dellosa Tracing Book", "carson dellosa tracing"]], "B07HGVYZPM": [["The Pencil Grip Assortment", "B07HGVYZPM"], ["The Writing CLAW", "the writing claw pencil grip"], ["Stetro Pencil Grips", "stetro pencil grip"]], "dry erase letter formation board kids": [["Learning Resources Write & Wipe", "learning resources write and wipe"], ["Skillmatics Write & Wipe", "skillmatics write and wipe"], ["Dry-Erase Alphabet Board", "dry erase alphabet tracing board"]], "raised line paper handwriting": [["Raised Line Paper", "raised line paper handwriting"], ["Red & Blue Raised Line Paper", "red and blue raised line paper"], ["Raised Line Notebook", "raised line notebook kids"]], "short golf pencils for kids": [["Golf Pencils 144-Pack", "golf pencils 144 pack"], ["Ticonderoga Golf Pencils", "ticonderoga golf pencils"], ["Short Triangular Pencils", "short triangular pencils kids"]], "crayola my first palm grasp crayons": [["Crayola My First Palm-Grasp", "crayola my first palm grasp crayons"], ["Crayola Jumbo Crayons", "crayola jumbo crayons"], ["Egg Crayons for Toddlers", "egg crayons toddlers"]], "melissa doug deluxe standing easel": [["Melissa & Doug Standing Easel", "melissa doug deluxe standing easel"], ["Step2 Easel", "step2 easel kids"], ["Tabletop Dry-Erase Easel", "tabletop dry erase easel kids"]], "learning without tears wood pieces set": [["LWT Wood Pieces Set", "learning without tears wood pieces set"], ["LWT Mat Man", "learning without tears mat man"], ["LWT Slate Chalkboard", "learning without tears slate chalkboard"]], "B07KQQHX6H": [["Stokke Tripp Trapp", "B07KQQHX6H"], ["Abiie Beyond Junior", "abiie beyond junior high chair"], ["Keekaroo Height Right", "keekaroo height right"]], "B00H3V1RUG": [["ARK Honey Bear Straw Cup", "B00H3V1RUG"], ["Honey Bear Straw Cup", "honey bear straw cup"], ["Munchkin Weighted Straw Cup", "munchkin weighted straw cup"]], "B00NEZRS12": [["ARK Textured Grabber", "B00NEZRS12"], ["ARK Y-Chew", "ark y chew"], ["ARK Probe Tip", "ark probe tip"]], "B0DJQP3227": [["Elk & Friends Divided Plate", "B0DJQP3227"], ["Avanchy Bamboo Suction Plate", "avanchy bamboo suction plate"], ["Munchkin Divided Plate", "munchkin divided plate"]], "ezpz happy mat suction plate": [["ezpz Happy Mat", "ezpz happy mat"], ["ezpz Mini Mat", "ezpz mini mat"], ["Bumkins Silicone Grip Dish", "bumkins silicone grip dish"]], "grabease first self feeding utensils": [["Grabease Utensils", "grabease utensils"], ["Doddl Toddler Cutlery", "doddl cutlery"], ["Munchkin First Spoons", "munchkin first spoons"]], "num num gootensils pre spoon set": [["NumNum GOOtensils", "num num gootensils"], ["NumNum Pre-Spoon Stage 1", "numnum pre spoon stage 1"], ["Olababy Training Spoon", "olababy training spoon"]], "ezpz tiny cup open cup training": [["ezpz Tiny Cup", "ezpz tiny cup"], ["Doidy Cup", "doidy cup"], ["Reflo Smart Cup", "reflo smart cup"]], "munchkin miracle 360 trainer cup": [["Munchkin 360 Trainer Cup", "munchkin miracle 360 trainer cup"], ["Munchkin 360 Sippy Cup", "munchkin 360 sippy cup"], ["Nuby No-Spill Cup", "nuby no spill cup"]], "silicone baby bib with catch pocket": [["Bumkins Silicone Bib", "bumkins silicone bib"], ["BabyBjörn Baby Bib", "babybjorn baby bib"], ["Mushie Silicone Bib", "mushie silicone bib"]], "cut out cup nosey cup": [["Nosey Cut-Out Cup", "nosey cup cut out"], ["Reflo Smart Cup", "reflo smart cup"], ["Doidy Cup", "doidy cup"]], "ark maroon spoon": [["ARK Maroon Spoon", "ark maroon spoon"], ["Munchkin Soft-Tip Spoons", "munchkin soft tip spoons"], ["NumNum Pre-Spoon", "numnum pre spoon"]], "mesh fruit feeder baby": [["Munchkin Fresh Food Feeder", "munchkin fresh food feeder"], ["Nuby Nibbler", "nuby nibbler"], ["Boon Pulp Silicone Feeder", "boon pulp silicone feeder"]], "training chopsticks kids": [["Edison Training Chopsticks", "edison training chopsticks kids"], ["Chopstick Helpers", "chopstick helpers kids"], ["Kids Learning Chopsticks Set", "training chopsticks kids"]], "kids safe nylon knife set": [["Curious Chef Knife Set", "curious chef nylon knife set"], ["Tovla Jr. Knife Set", "tovla jr knife set"], ["Kid-Safe Nylon Knives", "kids safe nylon knife set"]], "B01MA5B7XN": [["Gaiam Kids Balance Ball", "B01MA5B7XN"], ["Bouncyband Balance Ball Chair", "bouncyband balance ball chair kids"], ["Trideer Kids Exercise Ball", "trideer exercise ball kids"]], "B0B5TK3N7X": [["Balance Stepping Stones (14)", "B0B5TK3N7X"], ["Gonge River Stones", "gonge river stones"], ["Edx Education Stepping Stones", "edx education stepping stones"]], "B0FBP1ZP8F": [["Sensory Crash Pad", "B0FBP1ZP8F"], ["Harkla Crash Pad", "harkla crash pad"], ["Foam Crash Pad for Kids", "foam crash pad kids"]], "B0050Q3PXS": [["Playskool Sit 'n Spin", "B0050Q3PXS"], ["Spinning Seat for Kids", "sensory spinning seat kids"], ["Plasma Car", "plasma car ride on"]], "kids wooden wobble balance board": [["Kinderfeets Balance Board", "kinderfeets balance board"], ["Wobbel Balance Board", "wobbel balance board"], ["Wooden Wobble Board", "kids wooden wobble balance board"]], "physio roll peanut ball therapy": [["Gymnic Physio Roll", "gymnic physio roll"], ["Trideer Peanut Ball", "trideer peanut ball"], ["Peanut Ball 70cm", "peanut ball 70cm"]], "foam balance beam kids set": [["Foam Balance Beam", "foam balance beam kids"], ["Edx Education Balance Beam", "edx education balance beam"], ["Balance Beam Set", "balance beam set kids"]], "hopper ball kids with handle": [["Waliki Hopper Ball", "waliki hopper ball"], ["Gymnic Hop Ball", "gymnic hop ball"], ["Trideer Hopper Ball", "trideer hopper ball"]], "scooter board with handles kids": [["Gym Closet Scooter Board", "gym closet scooter board"], ["Champion Sports Scooter Board", "champion sports scooter board"], ["Scooter Board with Handles", "scooter board with handles kids"]], "kids crawl play tunnel pop up": [["Hide N Side Crawl Tunnel", "hide n side crawl tunnel"], ["Playz Play Tunnel", "playz tunnel"], ["Pop-Up Crawl Tunnel", "kids crawl play tunnel pop up"]], "pikler triangle climbing": [["Pikler Triangle with Ramp", "pikler triangle with ramp"], ["Avenlur Pikler Triangle", "avenlur pikler"], ["Lily & River Little Climber", "lily and river little climber"]], "kids bucket stilts": [["Edx Education Walking Buckets", "edx education walking buckets"], ["Bucket Stilts for Kids", "kids bucket stilts"], ["Wooden Walking Stilts", "kids wooden walking stilts"]], "yoga cards for kids": [["Yoga Pretzels Cards", "yoga pretzels cards"], ["Yoga Spinner Game", "yoga spinner game"], ["Little Yogi Deck", "little yogi deck"]], "bean bag toss game kids": [["Bean Bag Toss Game", "bean bag toss game kids"], ["Cornhole Set for Kids", "cornhole set kids"], ["Melissa & Doug Bean Bag Toss", "melissa doug bean bag toss"]], "hopscotch play mat kids": [["Hopscotch Rug", "hopscotch rug"], ["Foam Hopscotch Mat", "foam hopscotch mat"], ["Hopscotch Play Mat", "hopscotch play mat kids"]], "B07J629931": [["Sensory Body Sock", "B07J629931"], ["Harkla Body Sock", "harkla body sock"], ["Abilitations Body Sock", "abilitations body sock"]], "B07Z79ZCZX": [["Indoor Compression Swing", "B07Z79ZCZX"], ["Harkla Compression Swing", "harkla compression swing"], ["Aokitec Sensory Swing", "aokitec sensory swing"]], "B0F99D2PLP": [["Mini Trampoline with Handle", "B0F99D2PLP"], ["Little Tikes 3' Trampoline", "little tikes 3ft trampoline"], ["BCAN Mini Trampoline", "bcan mini trampoline handle"]], "B07MQT2C4F": [["Weighted Blanket for Kids", "B07MQT2C4F"], ["Harkla Kids Weighted Blanket", "harkla weighted blanket kids"], ["YnM Kids Weighted Blanket", "ynm weighted blanket kids"]], "harkla weighted stuffed animal": [["Harkla Weighted Stuffed Animal", "harkla weighted stuffed animal"], ["Weighted Plush Animal", "weighted plush animal kids"], ["Warmies Heatable Plush", "warmies heatable plush"]], "sensory compression bed sheet twin": [["Harkla Compression Sheet", "harkla compression sheet"], ["SensaCalm Compression Sheet", "sensacalm compression sheet"], ["Sensory Compression Sheet", "sensory compression bed sheet twin"]], "vibrating sensory pillow calming": [["Vibrating Sensory Pillow", "vibrating sensory pillow"], ["Senseez Vibrating Pillow", "senseez vibrating pillow"], ["Vibrating Sensory Snake", "vibrating snake sensory"]], "weighted shoulder wrap sensory": [["Weighted Shoulder Wrap", "weighted shoulder wrap sensory"], ["SensaCalm Weighted Wrap", "sensacalm weighted wrap"], ["Weighted Neck Wrap", "weighted neck wrap kids"]], "pop up sensory tent kids calm down": [["Pop-Up Sensory Tent", "pop up sensory tent kids"], ["Hide N Side Tent", "hide n side tent"], ["Calm-Down Corner Tent", "calm down tent kids"]], "sensory cozy canoe pod seat": [["Cozy Canoe Sensory Pod", "cozy canoe sensory pod"], ["Bean Bag Canoe Seat", "bean bag canoe seat kids"], ["Sensory Peapod", "sensory peapod kids"]], "kids bean bag chair": [["Big Joe Kids Bean Bag", "big joe kids bean bag"], ["Yogibo Kids", "yogibo kids"], ["Posh Creations Bean Bag", "posh creations bean bag kids"]], "hatch rest sound machine": [["Hatch Rest 2nd Gen", "hatch rest 2nd gen"], ["Hatch Rest Go", "hatch rest go"], ["Yogasleep Dohm", "yogasleep dohm"]], "weighted eye pillow": [["Weighted Lavender Eye Pillow", "weighted eye pillow lavender"], ["Gaiam Eye Pillow", "gaiam eye pillow"], ["Manta Sleep Mask", "manta sleep mask"]], "soft medicine ball kids": [["Soft Medicine Ball", "soft medicine ball kids"], ["Champion Sports Medicine Ball", "champion sports medicine ball"], ["2 lb Weighted Ball", "weighted ball 2lb kids"]], "hammock chair kids indoor": [["Indoor Hammock Chair", "hammock chair indoor kids"], ["Pod Swing Chair", "pod swing chair kids"], ["Hanging Hammock Chair", "hanging hammock chair kids"]], "reacher grabber tool elderly heavy duty": [["Vive Reacher Grabber", "vive reacher grabber"], ["RMS 32\" Reacher", "rms reacher 32 inch"], ["Unger Nifty Nabber", "unger nifty nabber"]], "sock aid dressing tool elderly": [["Vive Sock Aid", "vive sock aid"], ["RMS Sock Aid", "rms sock aid"], ["Carex Sock Aid", "carex sock aid"]], "long handle shoehorn elderly": [["Vive Long Shoe Horn", "vive long shoe horn"], ["RMS Long-Handled Shoehorn", "rms long handled shoehorn"], ["FootFitter Shoe Horn", "footfitter shoe horn"]], "dressing stick aid elderly": [["Vive Dressing Stick", "vive dressing stick"], ["RMS Dressing Stick", "rms dressing stick"], ["Carex Dressing Stick", "carex dressing stick"]], "button hook zipper pull aid arthritis": [["Vive Button Hook & Zipper Pull", "vive button hook zipper pull"], ["Carex Button Aid", "carex button aid"], ["RMS Button Hook", "rms button hook"]], "adaptive built up weighted utensils elderly": [["Vive Weighted Utensils", "vive weighted utensils"], ["Special Supplies Adaptive Utensils", "special supplies adaptive utensils"], ["OXO Good Grips Utensils", "oxo good grips utensils"]], "elastic no tie shoelaces elderly": [["Lock Laces", "lock laces"], ["Xpand No-Tie Laces", "xpand no tie laces"], ["Hickies Laces", "hickies laces"]], "adaptive jar opener arthritis grip": [["OXO Jar Opener", "oxo good grips jar opener"], ["Black+Decker Automatic Jar Opener", "black and decker automatic jar opener"], ["Jar Key", "jar key opener"]], "raised toilet seat with handles elderly": [["Vive Raised Toilet Seat", "vive raised toilet seat"], ["Drive Medical Raised Toilet Seat", "drive medical raised toilet seat"], ["Carex Raised Toilet Seat", "carex raised toilet seat"]], "suction grab bar bathroom safety": [["Vive Suction Grab Bar", "vive suction grab bar"], ["Drive Medical Suction Grab Bar", "drive medical suction grab bar"], ["Moen Suction Grab Bar", "moen suction grab bar"]], "hip replacement kit reacher sock aid dressing stick": [["Vive Hip Kit", "vive hip kit"], ["RMS Hip Kit", "rms hip kit"], ["Carex Hip Kit", "carex hip kit"]], "foam tubing built up grips utensil adaptive": [["Vive Foam Tubing", "vive foam tubing"], ["Sammons Foam Tubing", "sammons preston foam tubing"], ["Built-Up Foam Grips", "built up foam grips"]], "bed assist rail adult safety": [["Stander Bed Cane", "stander bed cane"], ["Vive Bed Rail", "vive bed rail"], ["Able Life Bedside Assist", "able life bedside assist"]], "rocker knife adaptive": [["Vive Rocker Knife", "vive rocker knife"], ["OXO Good Grips Rocker Knife", "oxo good grips rocker knife"], ["Adaptive Rocker Knife", "rocker knife adaptive"]], "key turner aid arthritis": [["Key Turner Aid", "key turner aid arthritis"], ["Keywing Key Turner", "keywing key turner"], ["Large Grip Key Holder", "large grip key holder arthritis"]], "shower chair with back": [["Vive Shower Chair", "vive shower chair"], ["Drive Medical Shower Chair", "drive medical shower chair"], ["Medline Shower Chair", "medline shower chair"]], "long handled bath sponge": [["Vive Long-Handled Sponge", "vive long handled sponge"], ["Carex Long-Handled Bath Sponge", "carex long handle bath sponge"], ["Long Back Scrubber", "long handled back scrubber"]], "automatic pill dispenser": [["MedReady Pill Dispenser", "medready pill dispenser"], ["e-pill Automatic Dispenser", "e-pill automatic pill dispenser"], ["TabTime Pill Dispenser", "tabtime pill dispenser"]]};
+  const BOOKCAT="Books & Parent Resources";
+  function picks(name,term,isBook){
+    if(TOP3[term]) return TOP3[term];
+    if(isBook){ const q=name.replace(/—.*/,'').trim(); return [[q+" · Paperback",q+" paperback"],[q+" · Kindle",q+" kindle"],[q+" · Audiobook",q+" audible audiobook"]]; }
+    return [[name,term]];
+  }
+  const card = (color,isBook)=>([ic,name,why,term])=>{
+    const p=picks(name,term,isBook);
+    return `
+      <div class="card" style="border-top:4px solid ${color}"><div class="ic">${ic}</div><h3>${name}</h3><p>${why}</p>
+      <div class="tl">${isBook?'Pick a format':'Top 3 picks'}</div>
+      <ol class="top3">${p.map(([lab,q],i)=>`<li><a href="${url(q)}" target="_blank" rel="noopener nofollow sponsored"><span class="n" style="background:${color}">${i+1}</span><span class="t">${lab}</span><span class="go">Amazon →</span></a></li>`).join('')}</ol></div>`;
+  };
+  const TOPICS=[{name:"⭐ Top Picks"}].concat(CATS.map(c=>({name:c.icon+" "+c.name})));
+  document.getElementById('shop').innerHTML =
+    `<section class="featured" data-i="0"><div class="cathead" style="background:#7d4a50"><h2>⭐ Alexis's Top Picks</h2><span class="c">if you buy nothing else</span></div>
+     <div class="grid">${TOP.map(card('#7d4a50')).join('')}</div></section>` +
+    CATS.map((cat,i)=>`
+    <section data-i="${i+1}"><div class="cathead" style="background:${cat.c}"><h2>${cat.icon} ${cat.name}</h2><span class="c">${cat.note}</span></div>
+    ${cat.story?`<p class="story">${cat.story}</p>`:''}
+    <div class="grid">${cat.items.map(card(cat.c,cat.name===BOOKCAT)).join('')}</div></section>`).join('');
+  const chips=document.getElementById('chips');
+  chips.innerHTML=TOPICS.map((t,i)=>`<button class="chip" data-i="${i}">${t.name}</button>`).join('')+'<button class="chip" data-i="all">See everything</button>';
+  function show(i){
+    document.querySelectorAll('#shop section').forEach(sec=>{ sec.hidden = !(i==='all' || sec.dataset.i===String(i)); });
+    chips.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on', c.dataset.i===String(i)));
+  }
+  chips.addEventListener('click',e=>{ const b=e.target.closest('.chip'); if(!b) return; show(b.dataset.i);
+    window.scrollTo({top:document.querySelector('.topics').offsetTop-60,behavior:'smooth'}); });
+  show(0);
+</script>
