@@ -163,6 +163,10 @@
   .conn input::placeholder{color:#cbb1a9;}
   .conn input:focus{outline:2px solid var(--amber2);border-color:transparent;}
   .conn .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .conn .netjoin{margin-top:64px;padding-top:56px;border-top:1px solid rgba(255,255,255,.14);}
+  .conn select{width:100%;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:12px 14px;color:#fbf3ef;font-family:inherit;font-size:15px;}
+  .conn select option{color:#2a1d1b;}
+  .conn select:focus{outline:2px solid var(--amber2);border-color:transparent;}
   .conn .btn{width:100%;justify-content:center;background:var(--amber);border-color:var(--amber);color:#fff;margin-top:4px;}
   .conn .btn:hover{background:#9c5763;border-color:#9c5763;}
   @media(max-width:780px){.conngrid{grid-template-columns:1fr;gap:30px;}}
@@ -502,6 +506,24 @@
     <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
     <button type="submit" class="btn">Send it →</button>
   </form>
+</div>
+<div class="wrap conngrid netjoin">
+  <div class="reveal">
+    <div class="eyebrow">Join the network</div>
+    <h2>Good at something? Get on my list.</h2>
+    <p class="s">Photographer, chef, DJ, planner, therapist, driver, whatever your thing is. Tell me who you are and what you do. If you want, I'll refer work your way when someone needs it.</p>
+  </div>
+  <form id="netForm" class="reveal">
+    <div class="row2">
+      <div class="fld"><label for="net-name">Your name</label><input type="text" id="net-name" name="name" autocomplete="name" required></div>
+      <div class="fld"><label for="net-email">Email or phone</label><input type="text" id="net-email" name="contact" required></div>
+    </div>
+    <div class="fld"><label for="net-what">What do you do?</label><input type="text" id="net-what" name="what" placeholder="wedding photographer, private chef, DJ..." required></div>
+    <div class="fld"><label for="net-refer">Want me to refer work to you?</label><select id="net-refer" name="refer"><option>Yes, send work my way</option><option>Maybe, depends on the job</option><option>No, just want to stay connected</option></select></div>
+    <div class="fld"><label for="net-link">Website or Instagram (optional)</label><input type="text" id="net-link" name="link"></div>
+    <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button type="submit" class="btn">Join the network →</button>
+  </form>
 </div></section>
 
 <!-- HOW IT WORKS -->
@@ -549,10 +571,6 @@
     <div class="cardw reveal">
       <div class="ph" style="background-image:url('/img/venue.jpg')"></div>
       <div class="bd"><div class="tag">Community</div><h3>Fundraiser Playbook</h3><p>A fundraising plan you can run yourself. Venue, program, sponsors, and asks all mapped out.</p></div>
-    </div>
-    <div class="cardw reveal wide slim">
-      <div class="ph">♡</div>
-      <div class="bd"><div class="tag">Advocacy</div><h3>My mom's care</h3><p>The one that started all the advocacy work. Records, second opinions, research, and funding, all by hand.</p><a class="golink" href="https://www.gofundme.com/f/cindys-miracle-journey" target="_blank" rel="noopener">Support Cindy's Miracle Journey →</a></div>
     </div>
   </div>
 </div></section>
@@ -760,6 +778,10 @@
       _subject:"New note · "+(g('name')||'Website')+" · "+g('topic'),_replyto:g('email'),_template:"table",
       _autoresponse:"Hi "+(g('name')||'there')+"! Thanks so much for reaching out. I've got your note and I'll be back to you within 24–48 hours. Alexis"}),
     ()=>'<div style="text-align:center;padding:28px 6px;"><div style="font-size:40px;color:var(--amber2);">✓</div><h3 style="font-family:var(--serif);font-size:25px;color:#f8efea;margin:8px 0 6px;">Thank you</h3><p style="color:#dcc3bb;">Your note is on its way. I\'ll be in touch within 24–48 hours.</p></div>');
+  wireForm('netForm',
+    g=>({Name:g('name'),Contact:g('contact'),"What they do":g('what'),"Refer work?":g('refer'),Link:g('link'),Submitted:new Date().toLocaleString(),
+      _subject:"Network signup · "+(g('name')||'')+" · "+g('what'),_replyto:/@/.test(g('contact'))?g('contact'):'',_template:"table"}),
+    ()=>'<div style="text-align:center;padding:20px 6px;"><div style="font-size:38px;color:#fbf3ef;">✓</div><h3 style="font-family:var(--serif);font-size:23px;color:#fbf3ef;margin:8px 0 6px;">You\'re in</h3><p style="color:#ead8d1;">Thanks! I\'ll keep you in mind and reach out when something fits.</p></div>');
   wireForm('findForm',
     g=>({"Looking for":g('looking'),"For":g('occasion'),Name:g('name'),Email:g('email'),Submitted:new Date().toLocaleString(),
       _subject:"Connection request · "+g('looking'),_replyto:g('email'),_template:"table",
