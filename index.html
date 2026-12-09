@@ -610,7 +610,7 @@
 <form name="website-note" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="subject"><input name="name"><input name="email"><textarea name="details"></textarea></form>
 <script>
   const EMAIL="anconnectionss@gmail.com";
-  const W3F_KEY=""; // Web3Forms access key; empty = show "send by email" fallback
+  const W3F_KEY="232f690a-bef1-4671-a62f-dd1ded371a9c"; // Web3Forms access key; empty = show "send by email" fallback
   document.querySelectorAll('.email-link').forEach(a=>a.href="mailto:"+EMAIL);
 
   const io=new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.1});
