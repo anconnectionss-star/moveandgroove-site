@@ -98,6 +98,11 @@
   #payModal p { color:#d0c9bd; font-size:15px; margin-bottom:6px; }
   #payModal .amt { font-family:"Cormorant Garamond",serif; font-size:40px; color:var(--gold); margin:6px 0 16px; }
   #payModal .btn { display:block; width:100%; margin-top:10px; }
+  #payModal .donl { display:block; color:#e8dcc4; font-size:14px; margin:18px 0 6px; }
+  #payModal .donw { display:flex; align-items:center; justify-content:center; gap:6px; font-family:"Cormorant Garamond",serif; font-size:32px; color:var(--gold); }
+  #payModal .donw input { width:130px; font-family:inherit; font-size:30px; text-align:center; background:#17130d; color:var(--gold); border:1px solid #4a3f2a; border-radius:12px; padding:4px 8px; }
+  #payModal .donmin { font-size:12.5px; color:#9d9384; margin-top:6px; }
+  #payModal .donmin.bad { color:#e7a08a; }
   #payModal .x { background:none; border:none; color:var(--muted); font-size:13px; margin-top:14px; cursor:pointer; text-decoration:underline; }
   .paynote { font-size:13px; color:var(--muted); margin-top:10px; }
   #toast.show { transform:translateX(-50%) translateY(0); }
@@ -346,8 +351,11 @@
   <div class="box">
     <h3>One last step ✨</h3>
     <p>Give whatever's on your heart through Cindy's GoFundMe, then come back and send your order.</p>
-    <a class="btn gold" id="payBtn" href="https://www.gofundme.com/f/cindys-miracle-journey" target="_blank" rel="noopener" onclick="paidClicked=true;document.getElementById('sendBtn').style.opacity=1">1. Send Some Love ✨</a>
-    <button class="btn ghost" id="sendBtn" type="button" onclick="finishOrder()" style="opacity:.55">2. Send my order</button>
+    <a class="btn gold" id="payBtn" href="https://www.gofundme.com/f/cindys-miracle-journey" target="_blank" rel="noopener" onclick="paidClicked=true;checkDon()">1. Send Some Love ✨</a>
+    <label for="donAmt" class="donl">2. How much did you donate?</label>
+    <div class="donw"><span>$</span><input id="donAmt" type="number" inputmode="decimal" min="0" step="1" placeholder="0" oninput="checkDon()"></div>
+    <div class="donmin" id="donMin"></div>
+    <button class="btn ghost" id="sendBtn" type="button" onclick="finishOrder()" style="opacity:.55">3. Send my order</button>
     <button class="x" type="button" onclick="closePay()">Go back</button>
   </div>
 </div>
@@ -381,7 +389,7 @@ const COLORS = [
 ];
 
 let selected = [], orderType = 'pick', style = null;
-const STYLES = { rosary:{ name:'Rosary' }, car:{ name:'Mini Car Rosary' } };
+const STYLES = { rosary:{ name:'Rosary', min:65 }, car:{ name:'Mini Car Rosary', min:15 } };
 function setStyle(st, jump) {
   style = st;
   document.querySelectorAll('.style').forEach(el => { const on = el.dataset.style === st; el.classList.toggle('sel', on); el.querySelector('.pick').textContent = on ? 'Selected' : 'Select'; });
@@ -447,20 +455,32 @@ function sendOrder(e) {
   if (!style) { toast('Please choose a style: Rosary or Mini Car Rosary'); document.getElementById('styleRow').scrollIntoView({behavior:'smooth', block:'center'}); return false; }
   if (orderType === 'pick' && !selected.length) { toast('Please choose at least one color ↑'); location.hash = '#colors'; return false; }
   const v0 = id => document.getElementById(id).value.trim();
-  paidClicked = false; document.getElementById('sendBtn').style.opacity = .55;
+  paidClicked = false; document.getElementById('donAmt').value = '';
+  const q0 = parseInt(v0('qty')) || 1;
+  document.getElementById('donMin').textContent = `Minimum $${minDon()} for ${q0 > 1 ? q0 + ' ' : 'a '}${STYLES[style].name}${q0 > 1 ? 's' : ''}`;
+  checkDon();
   document.getElementById('payModal').classList.add('show');
   return false;
 }
 let paidClicked = false;
+function minDon() { return STYLES[style].min * (parseInt(document.getElementById('qty').value) || 1); }
+function donOK() { return paidClicked && (parseFloat(document.getElementById('donAmt').value) || 0) >= minDon(); }
+function checkDon() {
+  const ok = donOK(); const b = document.getElementById('sendBtn');
+  b.style.opacity = ok ? 1 : .55; b.classList.toggle('gold', ok); b.classList.toggle('ghost', !ok);
+  document.getElementById('donMin').classList.toggle('bad', !!document.getElementById('donAmt').value && !ok && paidClicked);
+}
 function closePay() { document.getElementById('payModal').classList.remove('show'); }
 function finishOrder() {
   if (!paidClicked) { toast('Tap Send Some Love first 💛'); return; }
+  const don = parseFloat(document.getElementById('donAmt').value) || 0;
+  if (don < minDon()) { toast(`Please enter your donation (minimum $${minDon()}) 💛`); document.getElementById('donAmt').focus(); return; }
   closePay();
   const v = id => document.getElementById(id).value.trim();
   const q = parseInt(v('qty')) || 1;
   const msg = `Rosary order\nStyle: ${STYLES[style].name}\n${orderType === 'own' ? 'Beads: Sending my own beads (please send your mailing address)' : (selected.length > 1 ? 'Colors: ' : 'Color: ') + selected.map(c => c.name).join(', ')}\nQuantity: ${v('qty')}` +
     (v('occasion') ? `\nOccasion: ${v('occasion')}` : '') +
-    `\nName: ${v('name')}\nContact: ${v('contact')}\nLives in: ${v('where')}` + (v('notes') ? `\nNotes: ${v('notes')}` : '') + `\nPayment: Paid on GoFundMe`;
+    `\nName: ${v('name')}\nContact: ${v('contact')}\nLives in: ${v('where')}` + (v('notes') ? `\nNotes: ${v('notes')}` : '') + `\nDonated on GoFundMe: $${don}`;
   if (CONFIG.phone) {
     location.href = `sms:${CONFIG.phone}${/iPhone|iPad|Mac/.test(navigator.userAgent) ? '&' : '?'}body=${encodeURIComponent(msg)}`;
   } else if (CONFIG.email) {
