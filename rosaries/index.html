@@ -168,9 +168,6 @@
   .made-vid video { width:min(340px,80vw); aspect-ratio:9/16; object-fit:cover; border-radius:20px; border:1px solid var(--line); box-shadow:0 20px 60px rgba(0,0,0,.6), 0 0 40px rgba(217,181,108,.12); background:#000; }
   @keyframes pulse { 50% { box-shadow:0 0 28px rgba(217,181,108,.5); } }
   .type .min { display:block; margin-top:6px; font-size:12px; letter-spacing:.5px; color:var(--gold); }
-  #musicBtn { position:fixed; left:18px; bottom:18px; z-index:900; width:46px; height:46px; border-radius:50%; background:rgba(13,11,8,.85); border:1px solid var(--gold); color:var(--gold); font-size:20px; cursor:pointer; backdrop-filter:blur(6px); box-shadow:0 0 18px rgba(217,181,108,.25); display:flex; align-items:center; justify-content:center; }
-  #musicBtn.off { opacity:.55; box-shadow:none; }
-  #musicBtn.on { animation:pulse 2.4s ease-in-out infinite; }
 #capNote{font-size:13px;color:var(--muted);margin:10px 2px 0;line-height:1.5}#capNote.full{color:#f0c987;background:#1a1408;border:1px solid #4a3f2a;border-radius:10px;padding:10px 12px}
 </style>
 </head>
@@ -369,8 +366,6 @@
     <button class="x" type="button" onclick="showStep(1)">Go back</button>
   </div>
 </div>
-<audio id="bgMusic" src="audio/soft-music.mp3?v=8" loop preload="auto"></audio>
-<button type="button" id="musicBtn" class="off" aria-label="Turn music on or off" onclick="toggleMusic(event)">🎵</button>
 <div id="toast"></div>
 
 <script>
@@ -412,7 +407,7 @@ function capQty() {
   sel.value = String(Math.min(cur, cap));
   const note = document.getElementById('capNote');
   if (style && isFull(style)) { note.innerHTML = `<b>${STYLES[style].name}s are full for this month.</b> Cindy makes a limited number each month. Please check back on the 1st 💛`; note.classList.add('full'); }
-  else { note.innerHTML = 'Every rosary is made by hand, and chemo can cause painful blisters on Cindy\'s hands. To give them time to heal, she makes a limited number each month: up to <b>20 mini car rosaries</b> and <b>5 rosaries</b>. Thank you for understanding 💛'; note.classList.remove('full'); }
+  else { note.innerHTML = 'Every rosary is made by hand, and chemo can cause painful blisters on Cindy\'s hands. To give them time to heal, she makes a limited number: up to <b>20 mini car rosaries</b> and <b>5 regular rosaries per month</b>. Thank you for understanding 💛'; note.classList.remove('full'); }
 }
 function setStyle(st, jump) {
   style = st;
@@ -537,14 +532,6 @@ function finishOrder() {
 })();
 document.getElementById('qty').addEventListener('change', updateTotal);
 capQty();
-/* soft background music: starts on first tap (browsers block sound before that) */
-const bg = document.getElementById('bgMusic'), mb = document.getElementById('musicBtn');
-bg.volume = 0.35; let musicOff = false;
-function setMusicUI() { const on = !bg.paused; mb.classList.toggle('on', on); mb.classList.toggle('off', !on); mb.textContent = on ? '🎵' : '🔇'; }
-function startMusic() { if (musicOff) return; bg.play().then(setMusicUI).catch(() => {}); }
-function toggleMusic(e) { e.stopPropagation(); if (bg.paused) { musicOff = false; startMusic(); } else { musicOff = true; bg.pause(); setMusicUI(); } }
-['pointerdown','keydown','touchstart'].forEach(ev => addEventListener(ev, function once() { startMusic(); removeEventListener(ev, once); }, { passive:true }));
-startMusic();
 </script>
 </body>
 </html>
