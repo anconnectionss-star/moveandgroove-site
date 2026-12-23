@@ -369,8 +369,8 @@
 <script>
 /* ====== CONFIG: fill in where orders should go ====== */
 const CONFIG = {
-  phone: "15862157816",   // Cindy. Orders open a text message to this number
-  email: ""    // e.g. "cindy@example.com". Used if no phone is set
+  phones: ["15862157816", "15863374447"],   // Cindy + Alexis: orders open a group text to both
+  formKey: "232f690a-bef1-4671-a62f-dd1ded371a9c"   // Web3Forms: emails every order to Alexis
 };
 
 const COLORS = [
@@ -483,14 +483,21 @@ function finishOrder() {
   const msg = `Rosary order\nStyle: ${STYLES[style].name}\n${orderType === 'own' ? 'Beads: Sending my own beads (please send your mailing address)' : (selected.length > 1 ? 'Colors: ' : 'Color: ') + selected.map(c => c.name).join(', ')}\nQuantity: ${v('qty')}` +
     (v('occasion') ? `\nOccasion: ${v('occasion')}` : '') +
     `\nName: ${v('name')}\nContact: ${v('contact')}\nLives in: ${v('where')}` + (v('notes') ? `\nNotes: ${v('notes')}` : '') + `\nDonated on GoFundMe: $${don}`;
-  if (CONFIG.phone) {
-    location.href = `sms:${CONFIG.phone}${/iPhone|iPad|Mac/.test(navigator.userAgent) ? '&' : '?'}body=${encodeURIComponent(msg)}`;
-  } else if (CONFIG.email) {
-    location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent('Rosary order: ' + (orderType === 'own' ? 'my own beads' : selected.map(c => c.name).join(', ')))}&body=${encodeURIComponent(msg)}`;
-  } else {
-    navigator.clipboard && navigator.clipboard.writeText(msg);
-    toast('Order copied. (Order contact not set up yet.)');
-  }
+  // 1) email a copy so every order lands in an inbox, even if the text never gets sent
+  try {
+    fetch('https://api.web3forms.com/submit', { method:'POST', keepalive:true,
+      headers:{ 'Content-Type':'application/json', Accept:'application/json' },
+      body: JSON.stringify({ access_key: CONFIG.formKey, subject: `Rosary order: ${STYLES[style].name} x${q} from ${v('name')}`, from_name: "Cindy's Rosaries", name: v('name'), message: msg }) });
+  } catch (e) {}
+  // 2) open a group text to Cindy + Alexis
+  const nums = CONFIG.phones.map(n => '+' + n);
+  const apple = /iPhone|iPad|Mac/.test(navigator.userAgent);
+  setTimeout(() => {
+    location.href = apple
+      ? `sms:/open?addresses=${nums.join(',')}&body=${encodeURIComponent(msg)}`
+      : `sms:${nums.join(',')}?body=${encodeURIComponent(msg)}`;
+    toast('Thank you! Your order was sent to Cindy 💛 Hit send on the text too.');
+  }, 400);
   return false;
 }
 
