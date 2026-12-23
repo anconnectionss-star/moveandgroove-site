@@ -171,6 +171,7 @@
   #musicBtn { position:fixed; left:18px; bottom:18px; z-index:900; width:46px; height:46px; border-radius:50%; background:rgba(13,11,8,.85); border:1px solid var(--gold); color:var(--gold); font-size:20px; cursor:pointer; backdrop-filter:blur(6px); box-shadow:0 0 18px rgba(217,181,108,.25); display:flex; align-items:center; justify-content:center; }
   #musicBtn.off { opacity:.55; box-shadow:none; }
   #musicBtn.on { animation:pulse 2.4s ease-in-out infinite; }
+#capNote{font-size:13px;color:var(--muted);margin:10px 2px 0;line-height:1.5}#capNote.full{color:#f0c987;background:#1a1408;border:1px solid #4a3f2a;border-radius:10px;padding:10px 12px}
 </style>
 </head>
 <body>
@@ -312,6 +313,7 @@
         <button type="button" class="type" id="s-car" onclick="setStyle('car')"><b>Mini Car Rosary</b><span>Single decade</span></button>
         <button type="button" class="type" id="s-rosary" onclick="setStyle('rosary')"><b>Rosary</b><span>Full five-decade rosary</span></button>
       </div>
+      <div id="capNote"></div>
       <label>Beads</label>
       <div class="types">
         <button type="button" class="type on" id="t-pick" onclick="setType('pick')"><b>Choose a color</b><span>From Cindy's beads above</span></button>
@@ -399,13 +401,25 @@ const COLORS = [
 ];
 
 let selected = [], orderType = 'pick', style = null;
-const STYLES = { rosary:{ name:'Rosary', min:65 }, car:{ name:'Mini Car Rosary', min:15 } };
+const STYLES = { rosary:{ name:'Rosary', min:65, cap:5 }, car:{ name:'Mini Car Rosary', min:15, cap:20 } };
+/* Monthly limit: set a style to the month it's full, e.g. car:'2027-01'. It reopens automatically next month. */
+const FULL = { car:'', rosary:'' };
+const thisMonth = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); };
+const isFull = st => FULL[st] === thisMonth();
+function capQty() {
+  const sel = document.getElementById('qty'), cur = parseInt(sel.value) || 1, cap = style ? STYLES[style].cap : 5;
+  sel.innerHTML = Array.from({length: cap}, (_, i) => `<option>${i + 1}</option>`).join('');
+  sel.value = String(Math.min(cur, cap));
+  const note = document.getElementById('capNote');
+  if (style && isFull(style)) { note.innerHTML = `<b>${STYLES[style].name}s are full for this month.</b> Cindy makes a limited number each month. Please check back on the 1st 💛`; note.classList.add('full'); }
+  else { note.innerHTML = 'Every rosary is made by hand, so Cindy makes a limited number each month: up to <b>20 mini car rosaries</b> and <b>5 rosaries</b>.'; note.classList.remove('full'); }
+}
 function setStyle(st, jump) {
   style = st;
   document.querySelectorAll('.style').forEach(el => { const on = el.dataset.style === st; el.classList.toggle('sel', on); el.querySelector('.pick').textContent = on ? 'Selected' : 'Select'; });
   document.getElementById('s-rosary').classList.toggle('on', st === 'rosary');
   document.getElementById('s-car').classList.toggle('on', st === 'car');
-  updateTotal();
+  capQty(); updateTotal();
   if (jump) { toast(STYLES[st].name + ' selected ✓ Now pick a color'); location.hash = '#colors'; }
 }
 function updateTotal() {
@@ -463,6 +477,7 @@ function toast(html) {
 function sendOrder(e) {
   e.preventDefault();
   if (!style) { toast('Please choose a style: Mini Car Rosary or Rosary'); document.getElementById('styleRow').scrollIntoView({behavior:'smooth', block:'center'}); return false; }
+  if (isFull(style)) { toast(STYLES[style].name + 's are full for this month. Please check back on the 1st 💛'); return false; }
   if (orderType === 'pick' && !selected.length) { toast('Please choose at least one color ↑'); location.hash = '#colors'; return false; }
   const v0 = id => document.getElementById(id).value.trim();
   paidClicked = false; document.getElementById('sendBtn').style.opacity = .55; showStep(1);
@@ -521,6 +536,7 @@ function finishOrder() {
   })();
 })();
 document.getElementById('qty').addEventListener('change', updateTotal);
+capQty();
 /* soft background music: starts on first tap (browsers block sound before that) */
 const bg = document.getElementById('bgMusic'), mb = document.getElementById('musicBtn');
 bg.volume = 0.35; let musicOff = false;
