@@ -179,7 +179,7 @@
       <span class="cross">✝</span>
       <div class="eyebrow">Handmade, one bead at a time</div>
       <h1>Cindy's<br><em>Rosaries</em></h1>
-      <p class="lead">Each rosary is literally handmade by Cindy, piece by piece, with glass beads. Choose a full rosary or a mini car rosary, pick your favorite color, and she'll make one just for you or someone you love.</p>
+      <p class="lead">Each rosary is literally handmade by Cindy, piece by piece, with glass beads. Choose a mini car rosary or a full rosary, pick your favorite color, and she'll make one just for you or someone you love.</p>
       <div class="btns">
         <a class="btn gold" href="#colors">Choose Your Color</a>
         <a class="btn ghost" href="#order">Place an Order</a>
@@ -221,13 +221,13 @@
       <p>Every bead is glass, and every rosary is literally handmade by Cindy, piece by piece</p>
     </div>
     <div class="styles">
-      <button type="button" class="style" data-style="rosary" onclick="setStyle('rosary', true)">
-        <div class="sph"><img src="img/n4138.jpg" alt="Full glass rosary"></div>
-        <div class="sinfo"><h3>Rosary</h3><p>A full five-decade rosary with crucifix and centerpiece medal.</p><div class="pick">Select</div></div>
-      </button>
       <button type="button" class="style" data-style="car" onclick="setStyle('car', true)">
         <div class="sph"><img src="img/mini.jpg" alt="Light blue mini car rosary with Made with Love charm" style="object-fit:cover;object-position:center 72%;width:100%;height:100%"></div>
         <div class="sinfo"><h3>Mini Car Rosary</h3><p>A single-decade mini rosary to hang from your rearview mirror, on the tree, or tuck into a gift. Ready sooner.</p><div class="pick">Select</div></div>
+      </button>
+      <button type="button" class="style" data-style="rosary" onclick="setStyle('rosary', true)">
+        <div class="sph"><img src="img/n4138.jpg" alt="Full glass rosary"></div>
+        <div class="sinfo"><h3>Rosary</h3><p>A full five-decade rosary with crucifix and centerpiece medal.</p><div class="pick">Select</div></div>
       </button>
     </div>
   </section>
@@ -306,8 +306,8 @@
     <form class="order" id="orderForm" onsubmit="return sendOrder(event)">
       <label style="margin-top:0">Style</label>
       <div class="types" id="styleRow">
-        <button type="button" class="type" id="s-rosary" onclick="setStyle('rosary')"><b>Rosary</b><span>Full five-decade rosary</span></button>
         <button type="button" class="type" id="s-car" onclick="setStyle('car')"><b>Mini Car Rosary</b><span>Single decade</span></button>
+        <button type="button" class="type" id="s-rosary" onclick="setStyle('rosary')"><b>Rosary</b><span>Full five-decade rosary</span></button>
       </div>
       <label>Beads</label>
       <div class="types">
@@ -348,15 +348,20 @@
   <div style="margin-top:14px;font-size:12px;font-style:italic;opacity:.6">"I want something you can remember me by, so when I leave earth, I'm not erased." · Cindy</div>
 </footer>
 <div id="payModal" onclick="if(event.target===this)closePay()">
-  <div class="box">
+  <div class="box" id="step1">
     <h3>One last step ✨</h3>
     <p>Give whatever's on your heart through Cindy's GoFundMe, then come back and send your order.</p>
-    <a class="btn gold" id="payBtn" href="https://www.gofundme.com/f/cindys-miracle-journey" target="_blank" rel="noopener" onclick="paidClicked=true;checkDon()">1. Send Some Love ✨</a>
-    <label for="donAmt" class="donl">2. How much did you donate?</label>
-    <div class="donw"><span>$</span><input id="donAmt" type="number" inputmode="decimal" min="0" step="1" placeholder="0" oninput="checkDon()"></div>
-    <div class="donmin" id="donMin"></div>
-    <button class="btn ghost" id="sendBtn" type="button" onclick="finishOrder()" style="opacity:.55">3. Send my order</button>
+    <a class="btn gold" id="payBtn" href="https://www.gofundme.com/f/cindys-miracle-journey" target="_blank" rel="noopener" onclick="paidClicked=true;document.getElementById('sendBtn').style.opacity=1">1. Send Some Love ✨</a>
+    <button class="btn ghost" id="sendBtn" type="button" onclick="askAmount()" style="opacity:.55">2. Send my order</button>
     <button class="x" type="button" onclick="closePay()">Go back</button>
+  </div>
+  <div class="box" id="step2" style="display:none">
+    <h3>How much did you send? 💛</h3>
+    <p>Enter the amount you gave on Cindy's GoFundMe.</p>
+    <div class="donw"><span>$</span><input id="donAmt" type="number" inputmode="decimal" min="0" step="1" placeholder="0" onkeydown="if(event.key==='Enter')finishOrder()" oninput="document.getElementById('donMin').textContent=''"></div>
+    <div class="donmin bad" id="donMin"></div>
+    <button class="btn gold" type="button" onclick="finishOrder()">Send my order</button>
+    <button class="x" type="button" onclick="showStep(1)">Go back</button>
   </div>
 </div>
 <div id="toast"></div>
@@ -364,7 +369,7 @@
 <script>
 /* ====== CONFIG: fill in where orders should go ====== */
 const CONFIG = {
-  phone: "",   // e.g. "15865551234". Orders open a text message to this number
+  phone: "15862157816",   // Cindy. Orders open a text message to this number
   email: ""    // e.g. "cindy@example.com". Used if no phone is set
 };
 
@@ -452,31 +457,28 @@ function toast(html) {
 
 function sendOrder(e) {
   e.preventDefault();
-  if (!style) { toast('Please choose a style: Rosary or Mini Car Rosary'); document.getElementById('styleRow').scrollIntoView({behavior:'smooth', block:'center'}); return false; }
+  if (!style) { toast('Please choose a style: Mini Car Rosary or Rosary'); document.getElementById('styleRow').scrollIntoView({behavior:'smooth', block:'center'}); return false; }
   if (orderType === 'pick' && !selected.length) { toast('Please choose at least one color ↑'); location.hash = '#colors'; return false; }
   const v0 = id => document.getElementById(id).value.trim();
-  paidClicked = false; document.getElementById('donAmt').value = '';
-  const q0 = parseInt(v0('qty')) || 1;
-  document.getElementById('donMin').textContent = `Minimum $${minDon()} for ${q0 > 1 ? q0 + ' ' : 'a '}${STYLES[style].name}${q0 > 1 ? 's' : ''}`;
-  checkDon();
+  paidClicked = false; document.getElementById('sendBtn').style.opacity = .55; showStep(1);
   document.getElementById('payModal').classList.add('show');
   return false;
 }
 let paidClicked = false;
 function minDon() { return STYLES[style].min * (parseInt(document.getElementById('qty').value) || 1); }
-function donOK() { return paidClicked && (parseFloat(document.getElementById('donAmt').value) || 0) >= minDon(); }
-function checkDon() {
-  const ok = donOK(); const b = document.getElementById('sendBtn');
-  b.style.opacity = ok ? 1 : .55; b.classList.toggle('gold', ok); b.classList.toggle('ghost', !ok);
-  document.getElementById('donMin').classList.toggle('bad', !!document.getElementById('donAmt').value && !ok && paidClicked);
+function showStep(n) { document.getElementById('step1').style.display = n === 1 ? '' : 'none'; document.getElementById('step2').style.display = n === 2 ? '' : 'none'; if (n === 2) setTimeout(() => document.getElementById('donAmt').focus(), 50); }
+function askAmount() {
+  if (!paidClicked) { toast('Tap Send Some Love first 💛'); return; }
+  document.getElementById('donAmt').value = ''; document.getElementById('donMin').textContent = '';
+  showStep(2);
 }
-function closePay() { document.getElementById('payModal').classList.remove('show'); }
+function closePay() { document.getElementById('payModal').classList.remove('show'); showStep(1); }
 function finishOrder() {
   if (!paidClicked) { toast('Tap Send Some Love first 💛'); return; }
   const don = parseFloat(document.getElementById('donAmt').value) || 0;
-  if (don < minDon()) { toast(`Please enter your donation (minimum $${minDon()}) 💛`); document.getElementById('donAmt').focus(); return; }
-  closePay();
+  if (don < minDon()) { const q = parseInt(document.getElementById('qty').value) || 1; document.getElementById('donMin').textContent = `The minimum for ${q > 1 ? q + ' ' : 'a '}${STYLES[style].name}${q > 1 ? 's' : ''} is $${minDon()}. Please send at least that to place your order.`; document.getElementById('donAmt').focus(); return; }
   const v = id => document.getElementById(id).value.trim();
+  closePay();
   const q = parseInt(v('qty')) || 1;
   const msg = `Rosary order\nStyle: ${STYLES[style].name}\n${orderType === 'own' ? 'Beads: Sending my own beads (please send your mailing address)' : (selected.length > 1 ? 'Colors: ' : 'Color: ') + selected.map(c => c.name).join(', ')}\nQuantity: ${v('qty')}` +
     (v('occasion') ? `\nOccasion: ${v('occasion')}` : '') +
