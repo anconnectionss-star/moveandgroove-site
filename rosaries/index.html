@@ -161,9 +161,6 @@
   .story .sig { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:20px; color:var(--gold); margin-top:8px; }
   .made-vid { display:flex; flex-direction:column; align-items:center; }
   .made-vid video { width:min(340px,80vw); aspect-ratio:9/16; object-fit:cover; border-radius:20px; border:1px solid var(--line); box-shadow:0 20px 60px rgba(0,0,0,.6), 0 0 40px rgba(217,181,108,.12); background:#000; }
-  #musicBtn { position:fixed; left:18px; bottom:18px; z-index:900; width:46px; height:46px; border-radius:50%; background:rgba(13,11,8,.85); border:1px solid var(--gold); color:var(--gold); font-size:20px; cursor:pointer; backdrop-filter:blur(6px); box-shadow:0 0 18px rgba(217,181,108,.25); display:flex; align-items:center; justify-content:center; }
-  #musicBtn.off { opacity:.55; box-shadow:none; }
-  #musicBtn.on { animation:pulse 2.4s ease-in-out infinite; }
   @keyframes pulse { 50% { box-shadow:0 0 28px rgba(217,181,108,.5); } }
   .type .min { display:block; margin-top:6px; font-size:12px; letter-spacing:.5px; color:var(--gold); }
 </style>
@@ -354,8 +351,6 @@
     <button class="x" type="button" onclick="closePay()">Go back</button>
   </div>
 </div>
-<audio id="bgMusic" src="audio/soft-music.mp3?v=4" loop preload="auto"></audio>
-<button type="button" id="musicBtn" class="off" aria-label="Turn music on or off" onclick="toggleMusic(event)">🎵</button>
 <div id="toast"></div>
 
 <script>
@@ -492,14 +487,6 @@ function finishOrder() {
   })();
 })();
 document.getElementById('qty').addEventListener('change', updateTotal);
-/* soft background music: starts on first tap (browsers block sound before that) */
-const bg = document.getElementById('bgMusic'), mb = document.getElementById('musicBtn');
-bg.volume = 0.35; let musicOff = false;
-function setMusicUI() { const on = !bg.paused; mb.classList.toggle('on', on); mb.classList.toggle('off', !on); mb.textContent = on ? '🎵' : '🔇'; }
-function startMusic() { if (musicOff) return; bg.play().then(setMusicUI).catch(() => {}); }
-function toggleMusic(e) { e.stopPropagation(); if (bg.paused) { musicOff = false; startMusic(); } else { musicOff = true; bg.pause(); setMusicUI(); } }
-['pointerdown','keydown','touchstart'].forEach(ev => addEventListener(ev, function once() { startMusic(); removeEventListener(ev, once); }, { passive:true }));
-startMusic();
 </script>
 </body>
 </html>
