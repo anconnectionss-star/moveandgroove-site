@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cindy's Rosaries · Handmade with Love</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  /* ====== EDIT THESE ====== (also see CONFIG in the script at the bottom) */
+  :root { --gold:#d9b56c; --gold-soft:#f0dcae; --ink:#f4efe6; --muted:#a69f94; --card:#0d0d0f; --line:#2a2620; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { scroll-behavior:smooth; }
+  body { background:#000; color:var(--ink); font-family:Lato,system-ui,sans-serif; font-weight:300; line-height:1.6; overflow-x:hidden; }
+  /* soft glow + sparkle background */
+  body::before { content:""; position:fixed; inset:0; z-index:-2;
+    background: radial-gradient(ellipse at 50% -10%, rgba(217,181,108,.16), transparent 55%),
+                radial-gradient(ellipse at 10% 80%, rgba(180,140,200,.08), transparent 50%),
+                radial-gradient(ellipse at 90% 60%, rgba(120,170,200,.07), transparent 50%), #000; }
+  #sparkles { position:fixed; inset:0; z-index:-1; pointer-events:none; }
+  h1,h2,h3 { font-family:"Cormorant Garamond",serif; font-weight:500; letter-spacing:.5px; }
+  a { color:var(--gold); }
+  .wrap { max-width:1150px; margin:0 auto; padding:0 22px; }
+
+  /* hero */
+  header { min-height:92vh; display:grid; grid-template-columns:1.1fr .9fr; align-items:center; gap:40px; padding:60px 0 40px; }
+  .eyebrow { color:var(--gold); text-transform:uppercase; letter-spacing:4px; font-size:12px; font-weight:700; }
+  header h1 { font-size:clamp(46px,7vw,84px); line-height:1.02; margin:14px 0 18px; }
+  header h1 em { color:var(--gold-soft); font-style:italic; }
+  header p.lead { font-size:19px; color:#d9d2c6; max-width:520px; }
+  .cross { color:var(--gold); font-size:26px; display:block; margin-bottom:6px; }
+  .btns { display:flex; gap:14px; flex-wrap:wrap; margin-top:30px; }
+  .btn { display:inline-block; padding:14px 28px; border-radius:40px; font-weight:700; font-size:14px; letter-spacing:1.5px; text-transform:uppercase; text-decoration:none; cursor:pointer; border:1px solid var(--gold); transition:.25s; font-family:Lato,sans-serif; }
+  .btn.gold { background:linear-gradient(135deg,#e8c98a,#b8904a); color:#1a1408; border:none; }
+  .btn.gold:hover { filter:brightness(1.1); transform:translateY(-1px); }
+  .btn.ghost { color:var(--gold); background:transparent; }
+  .btn.ghost:hover { background:rgba(217,181,108,.1); }
+  .hero-img { position:relative; text-align:center; }
+  .hero-img::before { content:""; position:absolute; inset:8% 12%; background:radial-gradient(circle, rgba(240,190,200,.25), transparent 65%); filter:blur(20px); }
+  .hero-img img { position:relative; max-height:78vh; max-width:100%; border-radius:6px; }
+
+  /* cause banner */
+  .cause { max-width:640px; margin:10px auto 50px; padding:34px 24px; text-align:center; position:relative; }
+  .cause::before, .cause::after { content:""; position:absolute; left:50%; transform:translateX(-50%); width:120px; height:1px; background:linear-gradient(90deg,transparent,var(--gold),transparent); }
+  .cause::before { top:0; } .cause::after { bottom:0; }
+  .cause .eyebrow { margin-bottom:8px; }
+  .cause h2 { font-size:28px; font-weight:500; margin-bottom:6px; }
+  .cause p { color:var(--muted); font-size:14px; margin:0 auto 20px; }
+  .cause .gfm { padding:12px 28px; font-size:13px; letter-spacing:2px; transition:transform .2s, box-shadow .2s; }
+  .cause .gfm:hover { transform:translateY(-2px) scale(1.04); box-shadow:0 0 24px rgba(217,181,108,.55); }
+  .cause .gfm-note { margin-top:10px; font-size:11px; letter-spacing:1px; color:var(--muted); opacity:.75; }
+
+  /* section heads */
+  section { padding:30px 0 70px; }
+  .head { text-align:center; margin-bottom:36px; }
+  .head h2 { font-size:clamp(36px,5vw,52px); }
+  .head p { color:var(--muted); }
+  .divider { color:var(--gold); letter-spacing:10px; margin:6px 0; }
+
+  /* color grid */
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:22px; }
+  .color { background:var(--card); border:1px solid var(--line); border-radius:16px; overflow:hidden; cursor:pointer; transition:.25s; position:relative; text-align:left; color:inherit; font:inherit; }
+  .color:hover { border-color:#5a4b30; transform:translateY(-3px); box-shadow:0 10px 40px rgba(217,181,108,.10); }
+  .color.sel { border-color:var(--gold); box-shadow:0 0 0 2px var(--gold), 0 10px 40px rgba(217,181,108,.2); }
+  .color .ph { height:250px; background:#000; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+  .color img { max-width:100%; max-height:100%; object-fit:contain; transition:.4s; }
+  .color:hover img { transform:scale(1.05); }
+  .color .info { padding:14px 16px 16px; border-top:1px solid var(--line); }
+  .color h3 { font-size:24px; line-height:1.1; }
+  .color .desc { color:var(--muted); font-size:13.5px; margin-top:3px; }
+  .color .pick { margin-top:10px; font-size:12px; letter-spacing:2px; text-transform:uppercase; color:var(--gold); font-weight:700; }
+  .color.sel .pick::before { content:"✓ "; }
+  .badge { position:absolute; top:12px; left:12px; background:rgba(0,0,0,.65); border:1px solid var(--gold); color:var(--gold-soft); font-size:11px; letter-spacing:1.5px; text-transform:uppercase; padding:4px 10px; border-radius:20px; }
+
+  /* steps */
+  .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+  .step { border:1px solid var(--line); border-radius:16px; padding:26px; background:rgba(13,13,15,.8); }
+  .step .n { font-family:"Cormorant Garamond",serif; font-size:44px; color:var(--gold); line-height:1; }
+  .step h3 { font-size:24px; margin:6px 0 4px; }
+  .step p { color:#c8c1b5; font-size:15px; }
+
+  /* order form */
+  .order { max-width:760px; margin:0 auto; background:var(--card); border:1px solid var(--line); border-radius:20px; padding:34px; }
+  .chosen { display:flex; gap:16px; align-items:center; background:#000; border:1px dashed #4a3f2a; border-radius:14px; padding:12px; margin-bottom:22px; min-height:84px; }
+  .chosen img { width:60px; height:60px; object-fit:contain; }
+  .chosen .none { color:var(--muted); }
+  label { display:block; font-size:12px; letter-spacing:2px; text-transform:uppercase; color:var(--gold); font-weight:700; margin:16px 0 6px; }
+  input, textarea, select { width:100%; background:#000; border:1px solid #3a342a; color:var(--ink); border-radius:10px; padding:12px 14px; font:inherit; font-size:16px; }
+  input:focus, textarea:focus, select:focus { outline:none; border-color:var(--gold); }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .note { color:var(--muted); font-size:13.5px; margin-top:16px; }
+  .order .btns { justify-content:center; }
+  #toast { position:fixed; bottom:26px; left:50%; transform:translateX(-50%) translateY(120px); background:#14110b; border:1px solid var(--gold); color:var(--gold-soft); padding:14px 22px; border-radius:30px; transition:.35s; z-index:9; text-align:center; max-width:90vw; }
+  #payModal { position:fixed; inset:0; background:rgba(0,0,0,.78); display:none; align-items:center; justify-content:center; z-index:1000; padding:20px; }
+  #payModal.show { display:flex; }
+  #payModal .box { background:#0d0b08; border:1px solid var(--gold); border-radius:18px; max-width:440px; width:100%; padding:30px 28px; text-align:center; box-shadow:0 0 50px rgba(217,181,108,.25); }
+  #payModal h3 { font-size:28px; margin-bottom:8px; }
+  #payModal p { color:#d0c9bd; font-size:15px; margin-bottom:6px; }
+  #payModal .amt { font-family:"Cormorant Garamond",serif; font-size:40px; color:var(--gold); margin:6px 0 16px; }
+  #payModal .btn { display:block; width:100%; margin-top:10px; }
+  #payModal .x { background:none; border:none; color:var(--muted); font-size:13px; margin-top:14px; cursor:pointer; text-decoration:underline; }
+  .paynote { font-size:13px; color:var(--muted); margin-top:10px; }
+  #toast.show { transform:translateX(-50%) translateY(0); }
+
+  .gallery { display:grid; grid-template-columns:repeat(4,1fr); gap:18px; }
+  .gallery img { width:100%; aspect-ratio:3/4; object-fit:contain; background:#000; border:1px solid var(--line); border-radius:16px; padding:10px; transition:.3s; }
+  .gallery img:hover { border-color:var(--gold); transform:translateY(-3px); }
+  @media (max-width:820px) { .gallery { grid-template-columns:1fr 1fr; } }
+  .photos { display:grid; grid-template-columns:repeat(4,1fr); gap:18px; }
+  .photos img { width:100%; aspect-ratio:3/4; object-fit:cover; border-radius:16px; border:1px solid var(--line); filter:brightness(.92) contrast(1.05); transition:.3s; }
+  .photos img:hover { filter:none; transform:translateY(-3px); border-color:var(--gold); }
+  @media (max-width:820px) { .photos { grid-template-columns:1fr 1fr; } }
+  .collection { margin:0 0 34px; text-align:center; }
+  .collection img { width:100%; max-height:560px; object-fit:cover; border-radius:18px; }
+  .collection figcaption { color:var(--muted); font-size:13.5px; font-style:italic; margin-top:8px; }
+  .styles { display:grid; grid-template-columns:1fr 1fr; gap:24px; max-width:900px; margin:0 auto; }
+  .style { background:var(--card); border:1px solid var(--line); border-radius:18px; overflow:hidden; cursor:pointer; text-align:left; color:inherit; font:inherit; transition:.25s; }
+  .style:hover { border-color:#5a4b30; transform:translateY(-3px); }
+  .style.sel { border-color:var(--gold); box-shadow:0 0 0 2px var(--gold); }
+  .style .sph { height:320px; background:#000; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+  .style .sph img { max-width:100%; max-height:100%; object-fit:contain; }
+  .style .sinfo { padding:18px 20px 20px; border-top:1px solid var(--line); }
+  .style h3 { font-size:30px; line-height:1.1; }
+  .style .price { font-family:"Cormorant Garamond",serif; font-size:34px; color:var(--gold); line-height:1.1; margin:2px 0 6px; }
+  .style p { color:#c8c1b5; font-size:15px; }
+  .style .pick { margin-top:12px; font-size:12px; letter-spacing:2px; text-transform:uppercase; color:var(--gold); font-weight:700; }
+  .style.sel .pick::before { content:"✓ "; }
+  .total { margin-top:18px; padding:12px 16px; border-radius:12px; background:rgba(217,181,108,.08); border:1px solid #4a3f2a; color:var(--gold-soft); font-size:17px; text-align:center; }
+  .total b { font-family:"Cormorant Garamond",serif; font-size:24px; color:var(--gold); }
+  @media (max-width:820px) { .styles { grid-template-columns:1fr; } }
+  .prices { display:grid; grid-template-columns:1fr 1fr; gap:22px; max-width:760px; margin:0 auto; }
+  .pcard { text-align:center; border:1px solid var(--line); border-radius:18px; padding:28px 20px; background:var(--card); }
+  .pcard h3 { font-size:28px; }
+  .pcard .amt { font-family:"Cormorant Garamond",serif; font-size:54px; color:var(--gold); line-height:1.1; margin:4px 0 6px; }
+  .pcard p { color:#c8c1b5; font-size:15px; }
+  @media (max-width:820px) { .prices { grid-template-columns:1fr; } }
+  .own { display:grid; grid-template-columns:1fr 1fr; gap:26px; align-items:center; border:1px solid var(--line); border-radius:20px; padding:34px; background:linear-gradient(135deg, rgba(160,130,200,.08), rgba(13,13,15,.85)); }
+  .own h2 { font-size:clamp(32px,4.5vw,46px); line-height:1.1; margin-bottom:10px; }
+  .own ol { margin:14px 0 0 20px; color:#d0c9bd; } .own li { margin:6px 0; }
+  .own .tips { border-left:2px solid var(--gold); padding:6px 0 6px 20px; color:#c8c1b5; font-size:15px; }
+  .own .tips b { color:var(--gold-soft); font-weight:700; }
+  .types { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:20px; }
+  .type { border:1px solid #3a342a; border-radius:12px; padding:14px; cursor:pointer; background:#000; text-align:center; color:var(--ink); font:inherit; }
+  .type b { display:block; font-family:"Cormorant Garamond",serif; font-size:21px; font-weight:500; }
+  .type span { color:var(--muted); font-size:13px; }
+  .type.on { border-color:var(--gold); box-shadow:0 0 0 1px var(--gold); }
+  #ownBox { display:none; background:#000; border:1px dashed #4a3f2a; border-radius:14px; padding:14px 16px; margin-bottom:6px; color:#d0c9bd; font-size:15px; }
+  @media (max-width:820px) { .own, .types { grid-template-columns:1fr; } }
+  footer { text-align:center; padding:50px 0 60px; color:var(--muted); border-top:1px solid var(--line); margin-top:40px; }
+  footer .verse { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:22px; color:#d9d2c6; margin-bottom:8px; }
+
+  @media (max-width:820px) {
+    header { grid-template-columns:1fr; text-align:center; min-height:auto; padding-top:40px; }
+    header p.lead { margin:0 auto; } .btns { justify-content:center; }
+    .hero-img img { max-height:55vh; }
+    .steps, .row { grid-template-columns:1fr; }
+    .cause { text-align:center; justify-content:center; }
+  }
+  .story { max-width:620px; margin:0 auto; text-align:center; }
+  .story p { color:#d9d2c4; font-size:16px; line-height:1.7; margin-bottom:6px; }
+  .story .sig { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:20px; color:var(--gold); margin-top:8px; }
+  .made-vid { display:flex; flex-direction:column; align-items:center; }
+  .made-vid video { width:min(340px,80vw); aspect-ratio:9/16; object-fit:cover; border-radius:20px; border:1px solid var(--line); box-shadow:0 20px 60px rgba(0,0,0,.6), 0 0 40px rgba(217,181,108,.12); background:#000; }
+  #musicBtn { position:fixed; left:18px; bottom:18px; z-index:900; width:46px; height:46px; border-radius:50%; background:rgba(13,11,8,.85); border:1px solid var(--gold); color:var(--gold); font-size:20px; cursor:pointer; backdrop-filter:blur(6px); box-shadow:0 0 18px rgba(217,181,108,.25); display:flex; align-items:center; justify-content:center; }
+  #musicBtn.off { opacity:.55; box-shadow:none; }
+  #musicBtn.on { animation:pulse 2.4s ease-in-out infinite; }
+  @keyframes pulse { 50% { box-shadow:0 0 28px rgba(217,181,108,.5); } }
+  .type .min { display:block; margin-top:6px; font-size:12px; letter-spacing:.5px; color:var(--gold); }
+</style>
+</head>
+<body>
+<canvas id="sparkles"></canvas>
+
+<div class="wrap">
+  <header>
+    <div>
+      <span class="cross">✝</span>
+      <div class="eyebrow">Handmade, one bead at a time</div>
+      <h1>Cindy's<br><em>Rosaries</em></h1>
+      <p class="lead">Each rosary is literally handmade by Cindy, piece by piece, with glass beads. Choose a full rosary or a mini car rosary, pick your favorite color, and she'll make one just for you or someone you love.</p>
+      <div class="btns">
+        <a class="btn gold" href="#colors">Choose Your Color</a>
+        <a class="btn ghost" href="#order">Place an Order</a>
+      </div>
+    </div>
+    <div class="hero-img"><img src="img/hero2.png" alt="Handmade clear glass rosary with crucifix"></div>
+  </header>
+
+  <section id="story" style="padding:50px 0 20px">
+    <div class="head">
+      <div class="divider">✦ ✦ ✦</div>
+      <h2 style="font-size:34px">How It Started</h2>
+    </div>
+    <div class="story">
+      <p>Mom started making these for fun and gifting them to the family. I kept posting them, people kept asking where to get one, so I decided to say f it and make her a little website, hehe. Each one is made by hand, and all proceeds go toward her medical bills.</p>
+      <div class="sig">Alexis</div>
+    </div>
+  </section>
+
+
+  <section id="making">
+    <div class="head">
+      <div class="divider">✦ ✦ ✦</div>
+      <h2>How It's Made</h2>
+      <p>Bead by bead, all by hand</p>
+    </div>
+    <div class="made-vid">
+      <div style="position:relative">
+        <video id="makingVid" src="video/how-its-made.mp4" poster="video/how-its-made-poster.jpg" autoplay muted loop playsinline disablepictureinpicture disableremoteplayback preload="metadata" style="pointer-events:none"></video>
+      </div>
+      <div style="text-align:center;margin-top:10px;font-size:11px;font-style:italic;color:var(--muted);opacity:.8">(we literally created the loops on the bead)</div>
+    </div>
+  </section>
+
+  <section id="styles">
+    <div class="head">
+      <div class="divider">✦ ✦ ✦</div>
+      <h2>Choose Your Style</h2>
+      <p>Every bead is glass, and every rosary is literally handmade by Cindy, piece by piece</p>
+    </div>
+    <div class="styles">
+      <button type="button" class="style" data-style="rosary" onclick="setStyle('rosary', true)">
+        <div class="sph"><img src="img/n4138.jpg" alt="Full glass rosary"></div>
+        <div class="sinfo"><h3>Rosary</h3><p>A full five-decade rosary with crucifix and centerpiece medal.</p><div class="pick">Select</div></div>
+      </button>
+      <button type="button" class="style" data-style="car" onclick="setStyle('car', true)">
+        <div class="sph"><img src="img/mini.jpg" alt="Light blue mini car rosary with Made with Love charm" style="object-fit:cover;object-position:center 72%;width:100%;height:100%"></div>
+        <div class="sinfo"><h3>Mini Car Rosary</h3><p>A single-decade mini rosary to hang from your rearview mirror, on the tree, or tuck into a gift. Ready sooner.</p><div class="pick">Select</div></div>
+      </button>
+    </div>
+  </section>
+
+  <section id="made">
+    <div class="head">
+      <div class="divider">✦ ✦ ✦</div>
+      <h2>Finished Rosaries</h2>
+      <p>A few rosaries Cindy has made</p>
+    </div>
+    <div class="gallery">
+      <img loading="lazy" src="img/n4138.jpg" alt="Clear glass rosary with silver crucifix">
+      <img loading="lazy" src="img/n4139.jpg" alt="Glass rosary with crucifix and Miraculous Medal centerpiece">
+      <img loading="lazy" src="img/n4137.jpg" alt="Brown bead rosary with silver crucifix">
+      <img loading="lazy" src="img/pink.jpg" alt="Blush pink glass rosary">
+    </div>
+  </section>
+
+  <section id="tree">
+    <div class="head">
+      <div class="divider">✦ ✦ ✦</div>
+      <h2>Mini Car Rosaries</h2>
+      <p>Beautiful in the car, on the tree, or as a little gift.</p>
+    </div>
+    <div class="photos">
+      <img loading="lazy" src="img/tree4145.jpg" alt="Blue rosary with gold crucifix hanging on a Christmas tree">
+      <img loading="lazy" src="img/tree4146.jpg" alt="Wood bead rosary hanging on a Christmas tree">
+      <img loading="lazy" src="img/tree4147.jpg" alt="Navy bead rosary hanging on a Christmas tree">
+      <img loading="lazy" src="img/tree4148.jpg" alt="Light blue rosary hanging on a Christmas tree">
+    </div>
+  </section>
+
+  <section id="colors">
+    <div class="head">
+      <div class="divider">✦ ✦ ✦</div>
+      <h2>Choose Your Color</h2>
+      <p>Tap as many colors as you like. Tap again to remove one. They'll be added to your order below.</p>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="how">
+    <div class="head"><h2>How to Order</h2></div>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>Pick a style and color</h3><p>A full rosary or a mini car rosary, in any bead color above. Not sure? Add a note and Cindy will help you choose.</p></div>
+      <div class="step"><div class="n">2</div><h3>Send your order</h3><p>Fill out the form below. Cindy will reach out to confirm your rosary and timing.</p></div>
+      <div class="step"><div class="n">3</div><h3>Made with love</h3><p>Cindy handmakes your rosary piece by piece and lets you know when it's ready.</p></div>
+    </div>
+  </section>
+
+  <section id="own">
+    <div class="own">
+      <div>
+        <div class="eyebrow">Your beads, Cindy's hands</div>
+        <h2>Send Your Own Beads</h2>
+        <p style="color:#d0c9bd">Have beads that mean something to you, or found a color you love? Pick them out, ship them to Cindy, and she'll make them into a rosary for you.</p>
+        <ol>
+          <li>Choose "Send my own beads" on the order form below.</li>
+          <li>Cindy will send you her mailing address.</li>
+          <li>Ship your beads and add your name to the package.</li>
+        </ol>
+        <a class="btn gold" href="#order" onclick="setType('own')" style="margin-top:22px">Send My Own Beads</a>
+      </div>
+      <div class="tips">
+        <p><b>How many beads?</b> A standard rosary uses 59 beads: 53 for the Hail Marys and 6 for the Our Fathers. A second color or size for the 6 Our Father beads looks beautiful.</p>
+        <p style="margin-top:12px"><b>Special pieces welcome.</b> Beads from a loved one's necklace, a centerpiece or a crucifix you'd like used. Add a note telling Cindy about them.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="order">
+    <div class="head">
+      <div class="divider">✦ ✦ ✦</div>
+      <h2>Place an Order</h2>
+    </div>
+    <form class="order" id="orderForm" onsubmit="return sendOrder(event)">
+      <label style="margin-top:0">Style</label>
+      <div class="types" id="styleRow">
+        <button type="button" class="type" id="s-rosary" onclick="setStyle('rosary')"><b>Rosary</b><span>Full five-decade rosary</span></button>
+        <button type="button" class="type" id="s-car" onclick="setStyle('car')"><b>Mini Car Rosary</b><span>Single decade</span></button>
+      </div>
+      <label>Beads</label>
+      <div class="types">
+        <button type="button" class="type on" id="t-pick" onclick="setType('pick')"><b>Choose a color</b><span>From Cindy's beads above</span></button>
+        <button type="button" class="type" id="t-own" onclick="setType('own')"><b>Send my own beads</b><span>Ship your beads to Cindy</span></button>
+      </div>
+      <div id="ownBox">You'll ship your own beads. After you send this order, Cindy will reach out with her mailing address. Use the notes to describe your beads.</div>
+      <div class="chosen" id="chosen"><span class="none">No colors selected yet. <a href="#colors">Choose one or more above ↑</a></span></div>
+      <div class="row">
+        <div><label for="name">Your name</label><input id="name" required placeholder="First and last name"></div>
+        <div><label for="contact">Phone or email</label><input id="contact" required placeholder="How Cindy can reach you"></div>
+      </div>
+      <label for="where">Where do you live?</label>
+      <input id="where" required placeholder="City and state">
+      <div class="row">
+        <div><label for="qty">How many</label><select id="qty"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></div>
+        <div><label for="occasion">Occasion (optional)</label><select id="occasion"><option value="">Just because</option><option>Gift</option><option>First Communion</option><option>Confirmation</option><option>Baptism</option><option>Wedding</option><option>In memory of a loved one</option></select></div>
+      </div>
+            <label for="notes">Notes (optional)</label>
+      <textarea id="notes" rows="3" placeholder="A second color, gold or silver, who it's for, or anything else"></textarea>
+      <div class="btns">
+        <button class="btn gold" type="submit">Send My Order</button>
+      </div>
+    </form>
+  </section>
+  <div class="cause">
+    <div class="eyebrow">Every rosary gives back</div>
+    <h2>Cindy's Miracle Journey</h2>
+    <p>All rosary payments go to Cindy's GoFundMe. Thank you for your support.</p>
+    <a class="btn gold gfm" href="https://www.gofundme.com/f/cindys-miracle-journey" target="_blank" rel="noopener">Send Some Love ✨</a>
+  </div>
+
+</div>
+
+<footer>
+  <div class="verse">"Pray, hope, and don't worry."</div>
+  <div>Made with love by Cindy</div>
+  <div style="margin-top:14px;font-size:12px;font-style:italic;opacity:.6">"I want something you can remember me by, so when I leave earth, I'm not erased." · Cindy</div>
+</footer>
+<div id="payModal" onclick="if(event.target===this)closePay()">
+  <div class="box">
+    <h3>One last step ✨</h3>
+    <p>Give whatever's on your heart through Cindy's GoFundMe, then come back and send your order.</p>
+    <a class="btn gold" id="payBtn" href="https://www.gofundme.com/f/cindys-miracle-journey" target="_blank" rel="noopener" onclick="paidClicked=true;document.getElementById('sendBtn').style.opacity=1">1. Send Some Love ✨</a>
+    <button class="btn ghost" id="sendBtn" type="button" onclick="finishOrder()" style="opacity:.55">2. Send my order</button>
+    <button class="x" type="button" onclick="closePay()">Go back</button>
+  </div>
+</div>
+<audio id="bgMusic" src="audio/soft-music.mp3?v=4" loop preload="auto"></audio>
+<button type="button" id="musicBtn" class="off" aria-label="Turn music on or off" onclick="toggleMusic(event)">🎵</button>
+<div id="toast"></div>
+
+<script>
+/* ====== CONFIG: fill in where orders should go ====== */
+const CONFIG = {
+  phone: "",   // e.g. "15865551234". Orders open a text message to this number
+  email: ""    // e.g. "cindy@example.com". Used if no phone is set
+};
+
+const COLORS = [
+  { id:"n4125", name:"Clear Crystal",     desc:"Sparkling clear teardrop glass" },
+  { id:"n4134", name:"Champagne Aurora",  desc:"Clear glass with gold accents and a rainbow sparkle" },
+  { id:"n4133", name:"Prism",             desc:"Clear glass that throws rainbow color" },
+  { id:"pink",  name:"Blush Pink",        desc:"Soft pink glass with a rainbow shimmer" },
+  { id:"n4135", name:"Rose Pearl",        desc:"Pink glass pearls with sparkling silver accents" },
+  { id:"f4111", name:"Blush & Smoke",     desc:"Pink, clear and smoky glass with gold spacers" },
+  { id:"f4112", name:"Lavender Pearl",    desc:"Lavender glass pearls with sparkling silver accents" },
+  { id:"n4128", name:"Pink Pearl",        desc:"Soft pink glass pearls" },
+  { id:"lilac", name:"Lilac",             desc:"Pale lilac faceted glass" },
+  { id:"n4130", name:"Aqua",              desc:"Ocean blue glass with a shimmer" },
+  { id:"n4129", name:"Sea Glass",         desc:"Soft green glass with a rainbow sparkle" },
+  { id:"n4126", name:"Golden Amber",      desc:"Warm amber and gold glass" },
+  { id:"smoke", name:"Silver Smoke",      desc:"Smoky silver-gray glass" },
+  { id:"f4119", name:"Midnight Aurora",   desc:"Blue and smoky glass with bronze flashes" },
+  { id:"f4120", name:"Mermaid Frost",     desc:"Frosted pastel glass in rainbow colors" },
+  { id:"n4137", name:"Wood",              desc:"Warm, rich brown beads" },
+  { id:"f4116", name:"Gunmetal",          desc:"Polished gunmetal gray glass" }
+];
+
+let selected = [], orderType = 'pick', style = null;
+const STYLES = { rosary:{ name:'Rosary' }, car:{ name:'Mini Car Rosary' } };
+function setStyle(st, jump) {
+  style = st;
+  document.querySelectorAll('.style').forEach(el => { const on = el.dataset.style === st; el.classList.toggle('sel', on); el.querySelector('.pick').textContent = on ? 'Selected' : 'Select'; });
+  document.getElementById('s-rosary').classList.toggle('on', st === 'rosary');
+  document.getElementById('s-car').classList.toggle('on', st === 'car');
+  updateTotal();
+  if (jump) { toast(STYLES[st].name + ' selected ✓ Now pick a color'); location.hash = '#colors'; }
+}
+function updateTotal() {
+  const el = document.getElementById('total'); if (!el || !style) return;
+  const q = parseInt(document.getElementById('qty').value) || 1, p = STYLES[style].price;
+  el.innerHTML = `Minimum donation: <b>$${q * p}</b> <span style="opacity:.7">(${q} × ${STYLES[style].name})</span><br><span style="font-size:13px;opacity:.75">Feel free to give more 💛</span>`;
+}
+function setType(t) {
+  orderType = t;
+  document.getElementById('t-pick').classList.toggle('on', t === 'pick');
+  document.getElementById('t-own').classList.toggle('on', t === 'own');
+  document.getElementById('ownBox').style.display = t === 'own' ? 'block' : 'none';
+  document.getElementById('chosen').style.display = t === 'own' ? 'none' : 'flex';
+  document.getElementById('notes').placeholder = t === 'own'
+    ? 'Tell Cindy about your beads (color, size, how many) and any special pieces'
+    : "A second color, gold or silver, who it's for, or anything else";
+}
+const grid = document.getElementById('grid');
+COLORS.forEach(c => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'color'; b.dataset.id = c.id;
+  b.innerHTML = (c.badge ? `<span class="badge">${c.badge}</span>` : '') +
+    `<div class="ph"><img loading="lazy" src="img/${c.id}.jpg" alt="${c.name} rosary beads"></div>
+     <div class="info"><h3>${c.name}</h3><div class="desc">${c.desc}</div><div class="pick">Select</div></div>`;
+  b.onclick = () => choose(c);
+  grid.appendChild(b);
+});
+
+function choose(c) {
+  setType('pick');
+  const i = selected.findIndex(x => x.id === c.id);
+  if (i >= 0) selected.splice(i, 1); else selected.push(c);
+  renderChosen();
+  toast(i >= 0 ? `${c.name} removed` : `${c.name} added ✓ ${selected.length > 1 ? '(' + selected.length + ' colors)' : ''} <a href="#order" style="margin-left:8px">Go to order ↓</a>`);
+}
+function removeColor(id) { const c = selected.find(x => x.id === id); if (c) choose(c); }
+function renderChosen() {
+  document.querySelectorAll('.color').forEach(el => {
+    const on = selected.some(x => x.id === el.dataset.id);
+    el.classList.toggle('sel', on);
+    el.querySelector('.pick').textContent = on ? 'Selected ✓' : 'Select';
+  });
+  const box = document.getElementById('chosen');
+  if (!selected.length) { box.innerHTML = '<span class="none">No colors selected yet. <a href="#colors">Choose one or more above ↑</a></span>'; return; }
+  box.innerHTML = `<div style="width:100%"><div style="color:var(--gold);font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:700;margin-bottom:8px">Your color${selected.length > 1 ? 's (' + selected.length + ')' : ''}</div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px">${selected.map(c => `<div style="display:flex;align-items:center;gap:8px;background:#111;border:1px solid #4a3f2a;border-radius:12px;padding:6px 10px 6px 6px"><img src="img/${c.id}.jpg" alt="" style="width:44px;height:44px"><span style="font-family:'Cormorant Garamond',serif;font-size:20px">${c.name}</span><button type="button" onclick="removeColor('${c.id}')" aria-label="Remove ${c.name}" style="background:none;border:none;color:var(--muted);font-size:20px;cursor:pointer;padding:0 2px">×</button></div>`).join('')}</div>
+    <div style="margin-top:10px;font-size:14px;color:var(--muted)">${selected.length > 1 ? 'Picked more than one? In the notes, tell Cindy if you want them mixed in one rosary or one of each. ' : ''}<a href="#colors">Add another color</a></div></div>`;
+}
+
+function toast(html) {
+  const t = document.getElementById('toast'); t.innerHTML = html; t.classList.add('show');
+  clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 3200);
+}
+
+function sendOrder(e) {
+  e.preventDefault();
+  if (!style) { toast('Please choose a style: Rosary or Mini Car Rosary'); document.getElementById('styleRow').scrollIntoView({behavior:'smooth', block:'center'}); return false; }
+  if (orderType === 'pick' && !selected.length) { toast('Please choose at least one color ↑'); location.hash = '#colors'; return false; }
+  const v0 = id => document.getElementById(id).value.trim();
+  paidClicked = false; document.getElementById('sendBtn').style.opacity = .55;
+  document.getElementById('payModal').classList.add('show');
+  return false;
+}
+let paidClicked = false;
+function closePay() { document.getElementById('payModal').classList.remove('show'); }
+function finishOrder() {
+  if (!paidClicked) { toast('Tap Send Some Love first 💛'); return; }
+  closePay();
+  const v = id => document.getElementById(id).value.trim();
+  const q = parseInt(v('qty')) || 1;
+  const msg = `Rosary order\nStyle: ${STYLES[style].name}\n${orderType === 'own' ? 'Beads: Sending my own beads (please send your mailing address)' : (selected.length > 1 ? 'Colors: ' : 'Color: ') + selected.map(c => c.name).join(', ')}\nQuantity: ${v('qty')}` +
+    (v('occasion') ? `\nOccasion: ${v('occasion')}` : '') +
+    `\nName: ${v('name')}\nContact: ${v('contact')}\nLives in: ${v('where')}` + (v('notes') ? `\nNotes: ${v('notes')}` : '') + `\nPayment: Paid on GoFundMe`;
+  if (CONFIG.phone) {
+    location.href = `sms:${CONFIG.phone}${/iPhone|iPad|Mac/.test(navigator.userAgent) ? '&' : '?'}body=${encodeURIComponent(msg)}`;
+  } else if (CONFIG.email) {
+    location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent('Rosary order: ' + (orderType === 'own' ? 'my own beads' : selected.map(c => c.name).join(', ')))}&body=${encodeURIComponent(msg)}`;
+  } else {
+    navigator.clipboard && navigator.clipboard.writeText(msg);
+    toast('Order copied. (Order contact not set up yet.)');
+  }
+  return false;
+}
+
+/* gentle sparkles */
+(() => {
+  const cv = document.getElementById('sparkles'), cx = cv.getContext('2d'); let W, H, s = [];
+  const size = () => { W = cv.width = innerWidth; H = cv.height = innerHeight; };
+  size(); addEventListener('resize', size);
+  for (let i = 0; i < 70; i++) s.push({ x: Math.random(), y: Math.random(), r: Math.random() * 1.3 + .3, p: Math.random() * 6.28, v: Math.random() * .015 + .005 });
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  (function draw() {
+    cx.clearRect(0, 0, W, H);
+    s.forEach(d => { d.p += d.v; const a = (Math.sin(d.p) + 1) / 2 * .7;
+      cx.fillStyle = `rgba(240,220,174,${a})`; cx.beginPath(); cx.arc(d.x * W, d.y * H, d.r, 0, 6.28); cx.fill(); });
+    if (!reduce) requestAnimationFrame(draw);
+  })();
+})();
+document.getElementById('qty').addEventListener('change', updateTotal);
+/* soft background music: starts on first tap (browsers block sound before that) */
+const bg = document.getElementById('bgMusic'), mb = document.getElementById('musicBtn');
+bg.volume = 0.35; let musicOff = false;
+function setMusicUI() { const on = !bg.paused; mb.classList.toggle('on', on); mb.classList.toggle('off', !on); mb.textContent = on ? '🎵' : '🔇'; }
+function startMusic() { if (musicOff) return; bg.play().then(setMusicUI).catch(() => {}); }
+function toggleMusic(e) { e.stopPropagation(); if (bg.paused) { musicOff = false; startMusic(); } else { musicOff = true; bg.pause(); setMusicUI(); } }
+['pointerdown','keydown','touchstart'].forEach(ev => addEventListener(ev, function once() { startMusic(); removeEventListener(ev, once); }, { passive:true }));
+startMusic();
+</script>
+</body>
+</html>
