@@ -407,7 +407,7 @@ function capQty() {
   sel.value = String(Math.min(cur, cap));
   const note = document.getElementById('capNote');
   if (style && isFull(style)) { note.innerHTML = `<b>${STYLES[style].name}s are full for this month.</b> Cindy makes a limited number each month. Please check back on the 1st 💛`; note.classList.add('full'); }
-  else { note.innerHTML = 'Every rosary is made by hand, and chemo can cause painful blisters on Cindy\'s hands. To give them time to heal, she makes a limited number: up to <b>20 mini car rosaries</b> and <b>5 regular rosaries per month</b>. Thank you for understanding 💛'; note.classList.remove('full'); }
+  else { note.innerHTML = 'Chemo can cause painful blisters on Cindy\'s hands. To give them time to heal, she makes a limited number: up to <b>20 mini car rosaries</b> and <b>5 regular rosaries per month</b>. Thank you for understanding 💛'; note.classList.remove('full'); }
 }
 function setStyle(st, jump) {
   style = st;
